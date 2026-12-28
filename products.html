@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products | BNR Motorsports</title>
+<meta name="description" content="Parts designed by BNR Motorsports for the Nissan Skyline GT-R and RB engines, made to order.">
+<link rel="canonical" href="https://www.bnrmotorsports.com.au/products.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Saira+Condensed:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<style>
+  :root{ --void:#0a0c10; --panel:#0e1118; --line:#1a1e28; --card:#1e2330; --input:#2a3040; --ink:#e8e9ec; --muted:#9aa0ad; --lamp:oklch(0.87 0.185 100); --gutter:clamp(16px,4vw,48px); --ease:cubic-bezier(0.16,1,0.3,1); }
+  *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; font-family:'Sora',sans-serif; font-weight:300; color:var(--ink); background:var(--void); -webkit-font-smoothing:antialiased; }
+  ::selection{ background:var(--lamp); color:var(--void); }
+  a{ color:inherit; text-decoration:none; }
+  img{ display:block; max-width:100%; }
+  :focus-visible{ outline:2px solid var(--lamp); outline-offset:3px; }
+  body::after{ content:''; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.5; background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px); }
+  .wrap{ max-width:1200px; margin:0 auto; padding-inline:var(--gutter); }
+  h1,h2{ font-family:'Saira Condensed',sans-serif; font-style:italic; text-transform:uppercase; letter-spacing:.005em; color:#fff; margin:0; text-wrap:balance; }
+  h1{ font-weight:800; font-size:clamp(38px,6.6vw,88px); line-height:.88; }
+  h2{ font-weight:700; font-size:clamp(34px,4.6vw,56px); line-height:.95; }
+  p{ font-size:16px; line-height:1.7; color:var(--muted); margin:0; max-width:52ch; text-wrap:pretty; }
+
+  nav{ position:sticky; top:0; z-index:50; background:rgba(10,12,16,.72); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .bar{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:clamp(6px,1.4vw,10px); }
+  .bar img{ height:clamp(44px,9vw,88px); width:auto; }
+  .links{ display:flex; align-items:center; gap:clamp(16px,2.6vw,34px); margin:0 clamp(4px,1.4vw,22px) 0 auto; font-size:13px; font-weight:400; color:var(--muted); }
+  .links a:not(.btn):hover, .links [aria-current], footer a:hover{ color:var(--ink); }
+  .btn{ display:inline-block; font:500 13.5px 'Sora',sans-serif; background:var(--lamp); color:var(--void); padding:13px 28px; border:0; border-radius:4px; cursor:pointer; box-shadow:0 0 30px oklch(0.87 0.185 100 / .3); transition:box-shadow .25s var(--ease); }
+  .btn:hover{ box-shadow:0 0 44px oklch(0.87 0.185 100 / .6); }
+  .btn:disabled{ opacity:.7; cursor:default; }
+  .bar .btn{ font-size:13px; padding:9px 18px; white-space:nowrap; }
+  .menu-btn{ display:none; width:44px; height:44px; background:none; border:1px solid var(--input); border-radius:4px; color:var(--ink); cursor:pointer; padding:12px; }
+  .menu-btn svg{ display:block; width:18px; height:18px; }
+
+  .hero{ position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
+  .hero img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 65%; }
+  .hero::before{ content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,rgba(6,7,10,.95) 0%,rgba(6,7,10,.86) 45%,rgba(6,7,10,.45) 100%); }
+  .hero .wrap{ position:relative; z-index:2; padding-block:clamp(64px,10vw,140px); }
+  .hero p{ color:#f0f1f3; margin-top:clamp(18px,2.2vw,26px); max-width:46ch; }
+
+  .product{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(26px,3vw,40px) clamp(28px,5vw,72px); align-items:start; padding-block:clamp(48px,7vw,104px); scroll-margin-top:110px; }
+  .intro{ grid-column:1 / -1; }
+  .product + .product{ border-top:1px solid var(--line); }
+  .stage{ aspect-ratio:4/3; background:var(--panel); border:1px solid var(--card); border-radius:6px; overflow:hidden; box-shadow:0 0 60px oklch(0.87 0.185 100 / .07); }
+  .stage img{ width:100%; height:100%; object-fit:contain; }
+  .thumbs{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .thumbs button{ width:84px; aspect-ratio:4/3; padding:0; background:var(--panel); border:1px solid var(--card); border-radius:4px; overflow:hidden; cursor:pointer; }
+  .thumbs button:hover{ border-color:var(--muted); }
+  .thumbs button[aria-pressed=true]{ border-color:var(--lamp); }
+  .thumbs img{ width:100%; height:100%; object-fit:contain; }
+  .fits{ font-size:14px; line-height:1.5; margin-top:12px; color:var(--ink); }
+  .summary{ margin-top:14px; max-width:72ch; }
+  dl{ margin:0; border-top:1px solid var(--card); font-size:14px; line-height:1.5; }
+  dl div{ display:grid; grid-template-columns:minmax(90px,.7fr) 1.3fr; gap:16px; padding:11px 0; border-bottom:1px solid var(--card); }
+  dt{ color:var(--muted); } dd{ margin:0; font-weight:400; overflow-wrap:anywhere; }
+  .options{ border:0; margin:0 0 20px; padding:0; min-width:0; }
+  .options legend{ padding:0 0 9px; font-size:14px; color:var(--muted); }
+  .choices{ display:flex; flex-wrap:wrap; gap:10px; }
+  .choices label{ display:block; position:relative; flex:1 1 150px; font-size:14px; line-height:1.4; text-align:center; color:var(--ink); background:var(--panel); border:1px solid var(--input); border-radius:4px; padding:12px 14px; cursor:pointer; }
+  .choices label:hover{ border-color:var(--muted); }
+  .choices label:has(:checked){ border-color:var(--lamp); box-shadow:inset 0 0 0 1px var(--lamp); }
+  .choices label:has(:focus-visible){ outline:2px solid var(--lamp); outline-offset:3px; }
+  .choices input{ position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; opacity:0; cursor:pointer; }
+  .options p{ font-size:13.5px; line-height:1.6; margin-top:9px; }
+  .options + dl{ margin-top:0; }
+  .status{ font-size:13.5px; line-height:1.6; margin:20px 0 26px; }
+  .status b{ font-weight:500; color:var(--ink); }
+
+  .empty{ padding-block:clamp(56px,8vw,110px); }
+  .empty p{ margin:20px 0 30px; }
+
+  .enquire{ border-top:1px solid var(--line); background:radial-gradient(ellipse 900px 500px at 50% 0,oklch(0.87 0.185 100 / .08),transparent 70%); scroll-margin-top:80px; }
+  .enquire .wrap{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,520px); gap:clamp(40px,7vw,110px); align-items:start; padding-block:clamp(56px,8vw,110px); }
+  .enquire h2 + p{ margin-top:24px; }
+  .card{ background:var(--panel); border:1px solid var(--card); border-radius:6px; padding:clamp(24px,3.4vw,40px); box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 50px oklch(0.87 0.185 100 / .06); }
+  form{ display:grid; gap:16px; }
+  label{ display:grid; gap:7px; font-size:13px; font-weight:400; color:var(--muted); }
+  input,select,textarea{ width:100%; min-width:0; font:300 16px 'Sora',sans-serif; color:var(--ink); background:var(--void); border:1px solid var(--input); border-radius:4px; padding:13px 14px; }
+  textarea{ resize:vertical; }
+  ::placeholder{ color:#858c9a; opacity:1; }
+  form .btn{ padding:16px; font-size:14px; font-weight:600; }
+  .error{ font-size:13px; line-height:1.5; color:#e08a8a; background:#1a0e0e; border:1px solid #4a2a2a; border-radius:4px; padding:10px 12px; }
+  .error a{ text-decoration:underline; }
+  .done h2{ font-size:32px; margin-bottom:14px; }
+
+  footer{ border-top:1px solid var(--line); background:#080a0d; font-size:14px; color:var(--muted); }
+  footer .wrap{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px 40px; padding-block:clamp(32px,4vw,52px); }
+  footer img{ height:clamp(56px,9vw,88px); width:auto; }
+  footer div div{ display:flex; flex-wrap:wrap; gap:12px 26px; }
+
+  @media (max-width:820px){
+    .product, .enquire .wrap{ grid-template-columns:minmax(0,1fr); }
+  }
+  /* On a phone the picture stays in view under the menu bar while the options are chosen. */
+  @media (max-width:820px) and (max-aspect-ratio:4/5){
+    .product:has(.options){ display:block; }
+    .product:has(.options) > .intro + div{ display:contents; }
+    .product:has(.options) .stage{ position:sticky; top:calc(clamp(44px,9vw,88px) + 2*clamp(6px,1.4vw,10px) + 1px); z-index:2; margin-top:26px; }
+    .product:has(.options) .thumbs{ margin-bottom:26px; }
+  }
+  @media (max-width:720px){
+    .menu-btn{ display:block; order:3; }
+    .bar{ flex-wrap:wrap; }
+    .bar > a:first-child{ margin-right:auto; }
+    .links{ display:none; order:4; width:100%; margin:0; flex-direction:column; align-items:stretch; gap:0; font-size:16px; color:var(--ink); padding-bottom:10px; }
+    .links.open{ display:flex; }
+    .links a{ padding:14px 0; border-top:1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .btn{ transition:none; } }
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap bar">
+    <a href="index.html"><img src="assets/bnr-logo.png" alt="BNR Motorsports home" width="612" height="294"></a>
+    <div class="links" id="links">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#compliance">Compliance</a>
+      <a href="products.html" aria-current="page">Products</a>
+      <a href="index.html#mission">About</a>
+    </div>
+    <a class="btn" href="#enquire">Enquire now</a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 3h18M0 9h18M0 15h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <img src="assets/hero-bay.png" alt="">
+    <div class="wrap">
+      <h1>Designed here.<br>Made to order.</h1>
+      <p>Parts we design for the Skyline GT-R and its RB engine. Nothing here is off the shelf: tell us which one you want and we'll confirm fitment, finish and price for your car before anything is made.</p>
+    </div>
+  </header>
+
+  <div class="wrap" id="products"></div>
+
+  <section class="wrap empty" id="empty" hidden>
+    <h2>First designs are on the bench</h2>
+    <p>We're prototyping our first parts now, and they'll be shown here as each design is finished. If there's something your car needs that you can't buy, tell us about it.</p>
+    <a class="btn" href="#enquire">Tell us what you need</a>
+  </section>
+
+  <section class="enquire" id="enquire">
+    <div class="wrap">
+      <div>
+        <h2>Ask about a part</h2>
+        <p>Pick a design, or describe one you'd like made. We'll come back to you about fitment, lead time and cost.</p>
+      </div>
+      <div class="card">
+        <form action="https://formspree.io/f/mjgqpbnk" method="POST">
+          <input type="hidden" name="_subject" value="New BNR product enquiry">
+          <label>Part
+            <select name="part" id="part"></select>
+          </label>
+          <label hidden>Your build (change it on the part above)
+            <textarea name="build" id="build" rows="3" readonly disabled></textarea>
+          </label>
+          <label>Your name
+            <input name="name" autocomplete="name" required>
+          </label>
+          <label>Phone or email
+            <input name="contact" required>
+          </label>
+          <label>Your car
+            <select name="platform">
+              <option value="">Select…</option>
+              <option>R32 GT-R</option><option>R33 GT-R</option><option>R34 GT-R</option><option>Other RB platform</option>
+            </select>
+          </label>
+          <label>Anything we should know
+            <textarea name="message" rows="4" placeholder="Current setup, finish, or the part you have in mind"></textarea>
+          </label>
+          <div class="error" role="alert" hidden>That didn't send. Please try again, or email <a href="mailto:bnrmotorsportsau@gmail.com">bnrmotorsportsau@gmail.com</a>.</div>
+          <button class="btn" type="submit">Send enquiry</button>
+        </form>
+        <div class="done" tabindex="-1" hidden>
+          <h2>Enquiry sent</h2>
+          <p>Thanks. We'll be in touch using the details you gave us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/bnr-logo.png" alt="BNR Motorsports" width="612" height="294" loading="lazy">
+    <div>
+      <a href="index.html">Home</a>
+      <a href="index.html#enquire">Book a consultation</a>
+      <a href="mailto:bnrmotorsportsau@gmail.com">bnrmotorsportsau@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="products-data.js"></script>
+<script>
+  const STATUS = {
+    concept:   ['Design concept.', 'Designed, not yet made. The picture is a computer render, and fitment is checked before we make one.'],
+    prototype: ['Prototype.', 'We have made one and are test-fitting it.'],
+    proven:    ['Proven.', 'Made and fitted to a car.'],
+  };
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const el = (tag, props = {}, ...kids) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...kids);
+    return node;
+  };
+  const products = window.BNR_PRODUCTS || [];
+
+  function card(p, index) {
+    // With options, {build} in a file name or description becomes the ids or labels of the current choices.
+    const fill = (text, key, gap) => text.replace('{build}', (p.options || []).map(o => o.pick[key]).join(gap));
+    const picks = () => (p.images || []).map(([file, alt]) => ({ src: 'assets/products/' + p.id + '/' + fill(file, 'id', '-'), alt: fill(alt, 'label', ', ') }));
+    for (const o of p.options || []) o.pick = o.choices[0];
+    let pics = picks(), current = 0, redraw = () => {};
+    const media = el('div');
+    if (pics.length) {
+      const views = [];
+      const main = el('img', { alt: pics[0].alt, width: 1600, height: 1200, loading: index ? 'lazy' : 'eager', src: pics[0].src });
+      media.append(el('div', { className: 'stage' }, main));
+      redraw = () => {
+        pics = picks();
+        main.src = pics[current].src; main.alt = pics[current].alt;
+        views.forEach((b, i) => { b.firstChild.src = pics[i].src; b.ariaLabel = 'Show: ' + pics[i].alt; });
+      };
+      if (pics.length > 1) {
+        const thumbs = el('div', { className: 'thumbs' });
+        pics.forEach((pic, i) => {
+          const b = el('button', { type: 'button', ariaLabel: 'Show: ' + pic.alt, ariaPressed: String(i === 0) },
+            el('img', { alt: '', loading: 'lazy', src: pic.src }));
+          b.onclick = () => {
+            current = i; main.src = pics[i].src; main.alt = pics[i].alt;
+            for (const other of thumbs.children) other.ariaPressed = String(other === b);
+          };
+          views.push(b);
+          thumbs.append(b);
+        });
+        media.append(thumbs);
+      }
+    }
+    const [label, note] = STATUS[p.status] || STATUS.concept;
+    const intro = el('div', { className: 'intro' }, el('h2', { textContent: p.name }));
+    if (p.fits) intro.append(el('p', { className: 'fits', textContent: 'For ' + p.fits }));
+    intro.append(el('p', { className: 'summary', textContent: p.summary }));
+    const info = el('div');
+    (p.options || []).forEach((o, n) => {
+      const note = el('p', { textContent: o.pick.note });
+      note.setAttribute('aria-live', 'polite');
+      info.append(el('fieldset', { className: 'options' }, el('legend', { textContent: o.name }),
+        el('div', { className: 'choices' }, ...o.choices.map(c => {
+          const radio = el('input', { type: 'radio', name: p.id + '-' + n, checked: c === o.pick, autocomplete: 'off' });
+          radio.onchange = () => { o.pick = c; note.textContent = c.note; redraw(); showBuild(); };
+          return el('label', {}, radio, c.label);
+        })), note));
+    });
+    if (p.specs && p.specs.length) {
+      info.append(el('dl', {}, ...p.specs.map(([k, v]) =>
+        el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v })))));
+    }
+    info.append(el('p', { className: 'status' }, el('b', { textContent: label }), ' ' + note));
+    const ask = el('a', { className: 'btn', href: '#enquire', textContent: p.options ? 'Enquire about this build' : 'Enquire about this part' });
+    ask.onclick = () => { $('#part').value = p.name; showBuild(); };
+    info.append(ask);
+    return el('article', { className: 'product', id: p.id }, intro, media, info);
+  }
+
+  // The build line in the form follows the choices made on the card.
+  function showBuild() {
+    const p = products.find(q => q.name === $('#part').value), build = $('#build');
+    build.disabled = build.parentElement.hidden = !(p && p.options);
+    build.value = build.disabled ? '' : p.options.map(o => o.name + ': ' + o.pick.label).join(', ');
+  }
+
+  $('#products').append(...products.map(card));
+  $('#empty').hidden = products.length > 0;
+  $('#part').parentElement.hidden = !products.length;
+  $('#part').append(...products.map(p => new Option(p.name)), new Option('Something else'));
+  $('#part').onchange = showBuild;
+  showBuild();
+  // Cards are added after load, so a shared link such as products.html#part-id needs a nudge.
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+
+  const menu = $('.menu-btn');
+  menu.onclick = () => { menu.ariaExpanded = String($('#links').classList.toggle('open')); };
+
+  $('form').onsubmit = async (e) => {
+    e.preventDefault();
+    const form = e.target, button = $('button', form), error = $('.error', form);
+    button.disabled = true; button.textContent = 'Sending…'; error.hidden = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(res.status);
+      form.hidden = true; $('.done').hidden = false; $('.done').focus();
+    } catch {
+      error.hidden = false;
+    }
+    button.disabled = false; button.textContent = 'Send enquiry';
+  };
+</script>
+</body>
+</html>
