@@ -51,7 +51,7 @@ window.BNR_PRODUCTS = [
     ] },
   ],
   specs: [
-    ['Coils', 'Six genuine Hitachi U08001, supplied separately'],
+    ['Coils', 'Six genuine Hitachi U08001, included in the kit'],
     ['Bracket', '6061-T6 aluminium, CNC machined'],
     ['Finish', 'Black anodised with bright cut edges, laser etched BNR logo and front arrow'],
     ['Mounting', 'Four M8 bolts into the cylinder head, on machined aluminium posts'],
