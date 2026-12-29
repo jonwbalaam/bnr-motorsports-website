@@ -38,11 +38,37 @@
 
 window.BNR_PRODUCTS = [
 {
+  id: 'rb-oil-filter-relocation-kit',
+  name: 'RB26 oil filter relocation kit',
+  fits: 'R32, R33 and R34 GT-R, RB26DETT',
+  status: 'concept',
+  summary: 'Moves the oil filter from the side of the block, under the intake, to a remote mount that is easier to reach. A machined adaptor bolts to the four factory filter mount holes and keeps the factory oil pressure and temperature senders. The bolt pattern is matched to a 3D scan of a real RB26. Choose your hose size and the pictures will change to match.',
+  options: [
+    { name: 'Hose size', choices: [
+      { id: 'an10', label: '-10 AN', note: 'Four -10 AN male fittings, two on the block adaptor and two on the filter head.' },
+      { id: 'an12', label: '-12 AN', note: 'Four -12 AN male fittings, two on the block adaptor and two on the filter head, for larger hose.' },
+    ] },
+  ],
+  specs: [
+    ['Block adaptor', 'CNC machined aluminium, black with a laser etched BNR logo'],
+    ['Filter head', 'CNC machined aluminium, silver with a laser etched BNR logo'],
+    ['Mounting', 'Four bolts into the factory holes, with O-ring seals'],
+    ['Factory senders', 'Ports on the block adaptor for the oil pressure and temperature senders'],
+    ['Extra sensors', 'The filter head has a port for a Bosch combined pressure and temperature sensor, and a spare 1/8 NPT port'],
+    ['Filter thread', '3/4-16 UNF'],
+  ],
+  images: [
+    ['02-fitted-{build}.jpg', 'Black block adaptor with gold fittings, in position on the block of a 3D-scanned RB26. {build}'],
+    ['03-engine-{build}.jpg', 'The whole 3D-scanned RB26 from the intake side, with the adaptor on the factory oil filter mount. {build}'],
+    ['01-kit-{build}.jpg', 'Block adaptor with its senders and bolts, next to the remote filter head and filter. {build}'],
+  ],
+},
+{
   id: 'rb-u08001-coil-kit',
   name: 'RB26 U08001 coil conversion kit',
-  fits: 'R32, R33 and R34 GT-R, RB26DETT, with the valley cover removed',
+  fits: 'R32, R33 and R34 GT-R, RB26DETT, with the centre cover and the hose between the cam covers removed',
   status: 'concept',
-  summary: 'Fits six Hitachi U08001 coils to the RB26. The coils sit on a black machined bracket that is meant to be seen, and a plug-in loom joins them to the factory wiring. These coils have the igniter built in, so the R32 and R33 looms plug in where the separate factory igniter did. Choose your car and the pictures will change to match.',
+  summary: 'Fits six Hitachi U08001 coils to the RB26. The coils sit on a black machined bracket that is meant to be seen, and a plug-in loom joins them to the factory wiring. These coils have the igniter built in, so the R32 and R33 looms plug in where the separate factory igniter did. The coil spacing is set from a 3D scan of a real RB26. Choose your car and the pictures will change to match.',
   options: [
     { name: 'Wiring loom', choices: [
       { id: 'r32', label: 'R32 GT-R', note: 'Factory 6-pin igniter plug, with a grey 3-pin plug for power. The factory igniter is removed.' },
@@ -55,15 +81,19 @@ window.BNR_PRODUCTS = [
     ['Bracket', '6061-T6 aluminium, CNC machined'],
     ['Finish', 'Black anodised with bright cut edges, laser etched BNR logo and front arrow'],
     ['Mounting', 'Four M8 bolts into the cylinder head, on machined aluminium posts'],
+    ['Breathers', 'The factory hose between the cam covers sits where coil 5 goes, so the breathers need re-routing, for example to a catch can'],
     ['Loom', 'Sealed 3-pin plug for each coil, with an earth strap to the cylinder head'],
     ['ECU', 'Needs a coil dwell setting to suit these coils'],
   ],
   images: [
-    ['01-kit-{build}.jpg', 'Six black coils on the BNR bracket with the wiring loom connected. {build}'],
-    ['02-top-{build}.jpg', 'Kit from above, showing the loom running along the bracket to each coil. {build}'],
-    ['03-loom-{build}.jpg', 'The whole wiring loom laid out, with six coil plugs, the factory plug connection and the earth lead. {build}'],
-    ['04-detail.jpg', 'Close-up of the BNR logo, bright cut edges and coils'],
-    ['05-bracket.jpg', 'Black bracket on its own, with its posts, bolts, logo and front arrow'],
+    ['06-fitted-{build}.jpg', 'Kit shown in position on a 3D-scanned RB26, with the centre cover and breather hose removed. The recess under the coils is simplified. {build}'],
+    ['07-engine-{build}.jpg', 'The whole 3D-scanned RB26 with the coil kit in position between the cam covers. {build}'],
+    ['08-above-{build}.jpg', 'Kit on the 3D-scanned RB26 from above, with the loom leaving at the back of the engine. {build}'],
+    ['01-kit-{build}.jpg?v=scan', 'Six black coils on the BNR bracket with the wiring loom connected. {build}'],
+    ['02-top-{build}.jpg?v=scan', 'Kit from above, showing the loom running along the bracket to each coil. {build}'],
+    ['03-loom-{build}.jpg?v=scan', 'The whole wiring loom laid out, with six coil plugs, the factory plug connection and the earth lead. {build}'],
+    ['04-detail.jpg?v=scan', 'Close-up of the BNR logo, bright cut edges and coils'],
+    ['05-bracket.jpg?v=scan', 'Black bracket on its own, with its posts, bolts, logo and front arrow'],
   ],
 },
 {
@@ -71,7 +101,7 @@ window.BNR_PRODUCTS = [
   name: 'RB26 cam trigger kit',
   fits: 'R32, R33 and R34 GT-R, RB26DETT, with an aftermarket ECU',
   status: 'concept',
-  summary: 'Replaces the factory cam angle sensor with Hall effect sensors reading a steel trigger wheel on the exhaust cam. It bolts to the original sensor mount and sits in the opening of the factory timing cover, with the plugs facing down and the loom kept low.',
+  summary: 'Replaces the factory cam angle sensor with Hall effect sensors reading a steel trigger wheel on the exhaust cam. It bolts to the original sensor mount and sits in the opening of the factory timing cover, with the plugs facing down and the loom kept low. The mounting holes are matched to a 3D scan of a real RB26.',
   options: [
     { name: 'Triggers', choices: [
       { id: 'dual', label: 'Dual trigger', note: 'Two sensors give the ECU both the crank and home signals from the exhaust cam, so no separate crank trigger is needed.' },
@@ -91,8 +121,9 @@ window.BNR_PRODUCTS = [
     ['Mounting', 'Three M6 bolts in the original positions'],
   ],
   images: [
+    ['02-fitted-{build}.jpg?v=scan', 'Kit shown in position on the timing cover of a 3D-scanned RB26. {build}'],
+    ['05-engine-{build}.jpg', 'The whole 3D-scanned RB26 with the trigger kit in place of the factory cam angle sensor. {build}'],
     ['01-kit-{build}.jpg', 'Black BNR sensor housing with its wiring loom. {build}'],
-    ['02-fitted-{build}.jpg', 'Kit shown in position on a model of the RB26 timing cover. {build}'],
     ['03-exploded-{build}.jpg', 'All the parts separated, showing the trigger wheel, housing, sensors and loom. {build}'],
     ['04-gear-{build}.jpg', 'Close-up of the steel trigger wheel and its teeth. {build}'],
   ],
