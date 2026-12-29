@@ -38,6 +38,100 @@
 
 window.BNR_PRODUCTS = [
 {
+  id: 'rb-u08001-coil-kit',
+  name: 'RB26 U08001 coil conversion kit',
+  fits: 'R32, R33 and R34 GT-R, RB26DETT, with the valley cover removed',
+  status: 'concept',
+  summary: 'Fits six Hitachi U08001 coils to the RB26. The coils sit on a black machined bracket that is meant to be seen, and a plug-in loom joins them to the factory wiring. These coils have the igniter built in, so the R32 and R33 looms plug in where the separate factory igniter did. Choose your car and the pictures will change to match.',
+  options: [
+    { name: 'Wiring loom', choices: [
+      { id: 'r32', label: 'R32 GT-R', note: 'Factory 6-pin igniter plug, with a grey 3-pin plug for power. The factory igniter is removed.' },
+      { id: 'r33', label: 'R33 GT-R', note: 'Factory 6-pin igniter plug, with a black 2-pin plug for power. The factory igniter is removed.' },
+      { id: 'r34', label: 'R34 GT-R', note: 'One black 8-pin plug carries the triggers and power. The R34 has no separate igniter to remove.' },
+    ] },
+  ],
+  specs: [
+    ['Coils', 'Six genuine Hitachi U08001, supplied separately'],
+    ['Bracket', '6061-T6 aluminium, CNC machined'],
+    ['Finish', 'Black anodised with bright cut edges, laser etched BNR logo and front arrow'],
+    ['Mounting', 'Four M8 bolts into the cylinder head, on machined aluminium posts'],
+    ['Loom', 'Sealed 3-pin plug for each coil, with an earth strap to the cylinder head'],
+    ['ECU', 'Needs a coil dwell setting to suit these coils'],
+  ],
+  images: [
+    ['01-kit-{build}.jpg', 'Six black coils on the BNR bracket with the wiring loom connected. {build}'],
+    ['02-top-{build}.jpg', 'Kit from above, showing the loom running along the bracket to each coil. {build}'],
+    ['03-loom-{build}.jpg', 'The whole wiring loom laid out, with six coil plugs, the factory plug connection and the earth lead. {build}'],
+    ['04-detail.jpg', 'Close-up of the BNR logo, bright cut edges and coils'],
+    ['05-bracket.jpg', 'Black bracket on its own, with its posts, bolts, logo and front arrow'],
+  ],
+},
+{
+  id: 'rb26-trigger-kit',
+  name: 'RB26 cam trigger kit',
+  fits: 'R32, R33 and R34 GT-R, RB26DETT, with an aftermarket ECU',
+  status: 'concept',
+  summary: 'Replaces the factory cam angle sensor with Hall effect sensors reading a steel trigger wheel on the exhaust cam. It bolts to the original sensor mount and sits in the opening of the factory timing cover, with the plugs facing down and the loom kept low.',
+  options: [
+    { name: 'Triggers', choices: [
+      { id: 'dual', label: 'Dual trigger', note: 'Two sensors give the ECU both the crank and home signals from the exhaust cam, so no separate crank trigger is needed.' },
+      { id: 'single', label: 'Single trigger', note: 'One sensor reads a 12-1 wheel, so no separate crank trigger is needed. Your ECU must support a missing-tooth wheel on the cam.' },
+    ] },
+    { name: 'Loom plug', choices: [
+      { id: 'cas', label: 'Factory CAS plug', note: 'Plugs into the original cam angle sensor connector. Pin order differs between models, so tell us which car you have.' },
+      { id: 'deutsch', label: 'Deutsch DT 4-pin', note: 'For aftermarket engine looms. Your loom needs the matching DT06-4S plug.' },
+    ] },
+  ],
+  specs: [
+    ['Sensors', 'MoTeC flange mount Hall effect'],
+    ['Housing', '6061-T6 aluminium, CNC machined'],
+    ['Finish', 'Black anodised with bright cut edges and a laser etched logo'],
+    ['Trigger wheel', 'Dual: 12 teeth plus one home tooth. Single: 12-1, with one tooth missing'],
+    ['Shim', 'Works with the factory shim'],
+    ['Mounting', 'Three M6 bolts in the original positions'],
+  ],
+  images: [
+    ['01-kit-{build}.jpg', 'Black BNR sensor housing with its wiring loom. {build}'],
+    ['02-fitted-{build}.jpg', 'Kit shown in position on a model of the RB26 timing cover. {build}'],
+    ['03-exploded-{build}.jpg', 'All the parts separated, showing the trigger wheel, housing, sensors and loom. {build}'],
+    ['04-gear-{build}.jpg', 'Close-up of the steel trigger wheel and its teeth. {build}'],
+  ],
+},
+{
+  id: 'r32-battery-side-catch-can',
+  name: 'R32 GT-R battery-side catch can',
+  fits: 'R32 GT-R, RB26DETT, with the battery in the factory position',
+  status: 'concept',
+  summary: 'Catches the oil carried in the engine breathers without relocating the battery. It is shaped to sit between an NS60 battery and the headlight, under the battery bracket. Baffles send the gases to the far end of the can and back before they reach the vent, to give the oil more chance to drop out. Choose how yours is built and the pictures will change to match.',
+  options: [
+    { name: 'Oil outlet', choices: [
+      { id: 'plug', label: 'Drain plug', note: 'Flush plug for emptying the can by hand, with a clear window to check the oil level.' },
+      { id: 'line', label: 'Drain line', note: 'An outlet low on the can for a drain hose, using the same fitting as the breathers. This version has no oil window or drain plug.' },
+    ] },
+    { name: 'Breather fittings', choices: [
+      { id: 'an10', label: '-10 AN', note: 'Two weld-on -10 AN male fittings. They are welded in place, so the size is fixed once the can is made.' },
+      { id: 'an12', label: '-12 AN', note: 'Two weld-on -12 AN male fittings. They are welded in place, so the size is fixed once the can is made.' },
+      { id: 'barb', label: '3/4 inch barb', note: 'Two weld-on barbs for 19 mm hose. They are welded in place, so the size is fixed once the can is made.' },
+    ] },
+  ],
+  specs: [
+    ['Material', '5052 aluminium sheet, 6061 aluminium fittings'],
+    ['Made by', 'Cut, folded and TIG welded'],
+    ['Finish', 'Brushed aluminium with stainless bolts. The drain plug is black anodised'],
+    ['Body size', '281 x 96 x 179 mm'],
+    ['Breathers', 'Both fittings sit beside the battery'],
+    ['Mounting', 'Top tab shares the battery bracket bolt, with two round rubber mounts screwed in underneath'],
+  ],
+  images: [
+    ['01-hero-{build}.jpg?v=silver2', 'Slim aluminium catch can from the battery side, with its breather fittings, oil outlet and BNR vent plate. {build}'],
+    ['02-front-{build}.jpg?v=silver2', 'Headlight side of the catch can, with the top mounting tab and a cut-out at the front corner. {build}'],
+    ['03-below-{build}.jpg?v=silver2', 'Catch can seen from below, showing two rubber strips and two round rubber mounts. {build}'],
+    ['04-vent-{build}.jpg?v=silver2', 'Close-up of the aluminium vent plate with BNR cut through it over the black filter foam. {build}'],
+    ['05-exploded-{build}.jpg?v=silver2', 'All the parts separated, showing the baffles, foam, vent plate and mounts. {build}'],
+    ['06-fitted-{build}.jpg?v=silver2', 'Catch can in position between the battery and the front panel of a 3D-scanned R32 GT-R engine bay, with the battery bracket over the top. {build}'],
+  ],
+},
+{
   id: 'r32-catch-can',
   name: 'R32 GT-R catch can and coolant overflow',
   fits: 'R32 GT-R, RB26DETT, with the battery relocated',
