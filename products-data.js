@@ -38,6 +38,31 @@
 
 window.BNR_PRODUCTS = [
 {
+  id: 'rb26-ac-compressor-kit',
+  name: 'RB26 air conditioning compressor kit',
+  fits: 'R32, R33 and R34 GT-R, RB26DETT, with a factory-size balancer',
+  status: 'concept',
+  summary: 'Replaces the factory air conditioning compressor with a new Sanden scroll compressor on a one-piece machined bracket. The bracket bolts to the exhaust side of the block with no loose spacers to line up in the car, and the belt runs on the middle row of the balancer. The mounting holes and belt line are matched to a 3D scan of a real RB26.',
+  specs: [
+    ['Compressor', 'New Sanden 4910 (TRSA12) scroll compressor, 121 cc, 12 V clutch, for R134a. Included in the kit'],
+    ['Bracket', 'One piece, CNC machined from 6061-T6 aluminium'],
+    ['Mounting', 'Four bolts into the block on the exhaust side'],
+    ['Belt', '4PK multi-rib, on the middle (air conditioning) row of the balancer'],
+    ['Tensioner', 'Works like the factory one. A bolt from below pulls the idler down to tighten the belt'],
+    ['Hoses', 'The ports are not in the factory position, so hoses need to be made to suit'],
+    ['Gas', 'Must be degassed and regassed by a licensed air conditioning technician'],
+  ],
+  images: [
+    ['01-fitted.jpg', 'Sanden compressor on the silver BNR bracket, mounted on the exhaust side of a 3D-scanned RB26 with the belt on the balancer'],
+    ['02-front.jpg', 'Front of the 3D-scanned RB26, showing the belt running around the balancer, compressor and idler'],
+    ['03-belt-line.jpg', 'The belt from above, in line with the middle row of the scanned balancer'],
+    ['04-tensioner.jpg', 'The idler and its adjusting bolt from below, with the kit on the engine'],
+    ['05-engine.jpg', 'The whole 3D-scanned RB26 from the exhaust side, with the compressor kit in position'],
+    ['06-kit.jpg', 'Compressor, bracket and idler on their own'],
+    ['07-bracket.jpg', 'The one-piece machined bracket on its own'],
+  ],
+},
+{
   id: 'rb-oil-filter-relocation-kit',
   name: 'RB26 oil filter relocation kit',
   fits: 'R32, R33 and R34 GT-R, RB26DETT',
