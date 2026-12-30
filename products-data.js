@@ -125,7 +125,6 @@ window.BNR_PRODUCTS = [
     ['02-fitted-{build}.jpg?v=m6', 'Kit shown in position on the timing cover of a 3D-scanned RB26. {build}'],
     ['01-kit-{build}.jpg?v=m6', 'Black BNR sensor housing with its wiring loom. {build}'],
     ['03-exploded-{build}.jpg?v=m6', 'All the parts separated, showing the trigger wheel, housing, sensors and loom. {build}'],
-    ['04-gear-{build}.jpg?v=m6', 'Close-up of the steel trigger wheel and its teeth. {build}'],
   ],
 },
 {
