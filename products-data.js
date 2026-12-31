@@ -25,6 +25,7 @@
 //   // Optional. Choices the customer can make. The first choice is the default.
 //   // Put {build} in a picture's name to show a different one for each build:
 //   // '01-hero-{build}.jpg' loads 01-hero-dual-cas.jpg, using the choice ids in order.
+//   // Give an option a key, such as key: 'hose', to use its choice alone: {hose} in a picture's name, or in a spec's text.
 //   // A choice can also carry a kit: { folder, fits, summary, specs, images }, which replaces the product's own
 //   // when it is picked. See the coil conversion kit. Its folder also works as a link: products.html#folder
 //   // A kit or a note can also be a function of the choice ids, when it depends on more than one choice. See the air conditioning kit.
@@ -135,29 +136,104 @@ window.BNR_PRODUCTS = [
   },
 },
 {
+  id: 'rb-oil-filter-cooler-bypass-kit',
+  name: 'RB26 oil filter relocation kit with cooler bypass',
+  fits: 'R32, R33 and R34 GT-R, RB26DETT, with an oil cooler',
+  status: 'concept',
+  summary: 'Our filter relocation kit with the oil cooler plumbed through the filter head, set up to put oil pressure first at high revs. A spring valve in the head opens when the cooler is holding back too much flow, so some oil goes straight to the engine. When the revs drop, the valve shuts and the oil goes back through the cooler. All the oil is filtered, whether the valve is open or shut.',
+  options: [
+    { name: 'Hose size', key: 'hose', choices: [
+      { id: 'an10', label: '-10 AN', note: 'Six -10 AN male fittings, two on the block mount and four on the filter head.' },
+      { id: 'an12', label: '-12 AN', note: 'Six -12 AN male fittings, two on the block mount and four on the filter head, for larger hose.' },
+    ] },
+    { name: 'Block mount oil pressure port', key: 'press', choices: [
+      { id: 'bspt', label: '1/8 BSPT (factory)', note: 'The factory thread. Choose this to keep the original RB26 oil pressure sender.' },
+      { id: 'npt', label: '1/8 NPT', note: 'For aftermarket gauge and ECU sensors. The factory sender will not fit.' },
+      { id: 'm10', label: 'M10x1.0', note: 'For aftermarket M10x1.0 sensors. The factory sender will not fit.' },
+    ] },
+    { name: 'Block mount oil temperature port', key: 'temp', choices: [
+      { id: 'm12-125', label: 'M12x1.25 (factory)', note: 'The factory thread. Choose this to keep the original RB26 oil temperature sender.' },
+      { id: 'm12-15', label: 'M12x1.5', note: 'For aftermarket M12x1.5 sensors. The factory sender will not fit.' },
+      { id: 'npt', label: '1/8 NPT', note: 'For aftermarket gauge and ECU sensors. The factory sender will not fit.' },
+    ] },
+    { name: 'Filter head cooler ports (before and after)', key: 'aux', choices: [
+      { id: 'npt', label: '1/8 NPT', note: 'For common gauge and ECU sensors. Both ports are cut to the same thread.' },
+      { id: 'bspt', label: '1/8 BSPT', note: 'Both ports are cut to the same thread.' },
+      { id: 'm10', label: 'M10x1.0', note: 'Both ports are cut to the same thread.' },
+    ] },
+  ],
+  specs: [
+    ['Block mount', 'CNC machined aluminium, black with bright edges and a raised BNR logo'],
+    ['Filter head', 'CNC machined aluminium, black with bright edges and a raised BNR logo'],
+    ['Hose fittings', 'Six {hose} male fittings, included'],
+    ['Cooler bypass', 'Designed to start opening when the cooler costs about 0.5 bar. Shims adjust it. It is not a thermostat'],
+    ['Oil pressure port', '{press}, on the block mount'],
+    ['Oil temperature port', '{temp}, on the block mount'],
+    ['Before and after cooler ports', '{aux}, two on the filter head'],
+    ['Blanking plugs', 'One for every sensor port, so any you do not use stay sealed'],
+    ['Mounting', 'Four bolts into the factory holes, with O-ring seals'],
+    ['Filter thread', '3/4-16 UNF'],
+    ['Not included', 'Oil filter, sensors, hoses and oil cooler'],
+  ],
+  images: [
+    ['01-kit-{hose}.jpg?v=3', 'Block mount and filter head, with {hose} fittings and a blanking plug in every sensor port. Shown with the standard sensor threads'],
+    ['../rb-oil-filter-relocation-kit/02-block-{hose}-{press}-{temp}.jpg?v=3', 'Block mount with {hose} fittings. Oil pressure port {press} and oil temperature port {temp}, both plugged'],
+    ['03-head-{hose}-{aux}.jpg?v=3', 'Four-port filter head with {hose} fittings. The ports before and after the cooler are {aux}, both plugged'],
+    ['../rb-oil-filter-relocation-kit/04-fitted-{hose}-{press}-{temp}.jpg?v=3', 'Block mount in position on the block of a 3D-scanned RB26, with {hose} fittings and both sensor ports plugged'],
+    ['../rb-oil-filter-relocation-kit/05-engine-{hose}.jpg?v=3', 'The whole 3D-scanned RB26 from the intake side, with the block mount on the factory oil filter position'],
+  ],
+},
+{
   id: 'rb-oil-filter-relocation-kit',
   name: 'RB26 oil filter relocation kit',
   fits: 'R32, R33 and R34 GT-R, RB26DETT',
   status: 'concept',
-  summary: 'Moves the oil filter from the side of the block, under the intake, to a remote mount that is easier to reach. A machined adaptor bolts to the four factory filter mount holes and keeps the factory oil pressure and temperature senders. The bolt pattern is matched to a 3D scan of a real RB26. Choose your hose size and the pictures will change to match.',
+  summary: 'Moves the oil filter from the side of the block, under the intake, to a remote mount that is easier to reach. A machined mount bolts to the four factory filter holes, with a bolt pattern matched to a 3D scan of a real RB26. Choose your hose size and the thread for each sensor port. The factory threads are marked, so you can keep the original oil pressure and temperature senders.',
   options: [
-    { name: 'Hose size', choices: [
-      { id: 'an10', label: '-10 AN', note: 'Four -10 AN male fittings, two on the block adaptor and two on the filter head.' },
-      { id: 'an12', label: '-12 AN', note: 'Four -12 AN male fittings, two on the block adaptor and two on the filter head, for larger hose.' },
+    { name: 'Hose size', key: 'hose', choices: [
+      { id: 'an10', label: '-10 AN', note: 'Four -10 AN male fittings, two on the block mount and two on the filter head.' },
+      { id: 'an12', label: '-12 AN', note: 'Four -12 AN male fittings, two on the block mount and two on the filter head, for larger hose.' },
+    ] },
+    { name: 'Block mount oil pressure port', key: 'press', choices: [
+      { id: 'bspt', label: '1/8 BSPT (factory)', note: 'The factory thread. Choose this to keep the original RB26 oil pressure sender.' },
+      { id: 'npt', label: '1/8 NPT', note: 'For aftermarket gauge and ECU sensors. The factory sender will not fit.' },
+      { id: 'm10', label: 'M10x1.0', note: 'For aftermarket M10x1.0 sensors. The factory sender will not fit.' },
+    ] },
+    { name: 'Block mount oil temperature port', key: 'temp', choices: [
+      { id: 'm12-125', label: 'M12x1.25 (factory)', note: 'The factory thread. Choose this to keep the original RB26 oil temperature sender.' },
+      { id: 'm12-15', label: 'M12x1.5', note: 'For aftermarket M12x1.5 sensors. The factory sender will not fit.' },
+      { id: 'npt', label: '1/8 NPT', note: 'For aftermarket gauge and ECU sensors. The factory sender will not fit.' },
+    ] },
+    { name: 'Filter head main sensor port', key: 'sensor', choices: [
+      { id: 'm10', label: 'M10x1.0', note: 'For a Bosch combined pressure and temperature sensor.' },
+      { id: 'npt', label: '1/8 NPT', note: 'For common gauge and ECU sensors. The Bosch sensor will not fit.' },
+      { id: 'm12', label: 'M12x1.5', note: 'For M12x1.5 sensors. The Bosch sensor will not fit.' },
+    ] },
+    { name: 'Filter head extra ports (two)', key: 'aux', choices: [
+      { id: 'npt', label: '1/8 NPT', note: 'For common gauge and ECU sensors. Both ports are cut to the same thread.' },
+      { id: 'bspt', label: '1/8 BSPT', note: 'Both ports are cut to the same thread.' },
+      { id: 'm10', label: 'M10x1.0', note: 'Both ports are cut to the same thread.' },
     ] },
   ],
   specs: [
-    ['Block adaptor', 'CNC machined aluminium, black with a laser etched BNR logo'],
-    ['Filter head', 'CNC machined aluminium, silver with a laser etched BNR logo'],
-    ['Mounting', 'Four bolts into the factory holes, with O-ring seals'],
-    ['Factory senders', 'Ports on the block adaptor for the oil pressure and temperature senders'],
-    ['Extra sensors', 'The filter head has a port for a Bosch combined pressure and temperature sensor, and a spare 1/8 NPT port'],
+    ['Block mount', 'CNC machined aluminium, black with bright edges and a raised BNR logo'],
+    ['Filter head', 'CNC machined aluminium, black with bright edges and a raised BNR logo'],
+    ['Hose fittings', 'Four {hose} male fittings, included'],
+    ['Oil pressure port', '{press}, on the block mount'],
+    ['Oil temperature port', '{temp}, on the block mount'],
+    ['Main sensor port', '{sensor}, on the filter head'],
+    ['Extra ports', '{aux}, two on the filter head'],
+    ['Blanking plugs', 'One for every sensor port, so any you do not use stay sealed'],
+    ['Mounting', 'Four bolts into the factory holes, on a flat gasket'],
     ['Filter thread', '3/4-16 UNF'],
+    ['Not included', 'Oil filter, sensors and hoses'],
   ],
   images: [
-    ['02-fitted-{build}.jpg', 'Black block adaptor with gold fittings, in position on the block of a 3D-scanned RB26. {build}'],
-    ['03-engine-{build}.jpg', 'The whole 3D-scanned RB26 from the intake side, with the adaptor on the factory oil filter mount. {build}'],
-    ['01-kit-{build}.jpg', 'Block adaptor with its senders and bolts, next to the remote filter head and filter. {build}'],
+    ['01-kit-{hose}.jpg?v=3', 'Block mount and filter head, with {hose} fittings and a blanking plug in every sensor port. Shown with the standard sensor threads'],
+    ['02-block-{hose}-{press}-{temp}.jpg?v=3', 'Block mount with {hose} fittings. Oil pressure port {press} and oil temperature port {temp}, both plugged'],
+    ['03-head-{hose}-{sensor}-{aux}.jpg?v=3', 'Filter head with {hose} fittings. Main sensor port {sensor} and two extra ports {aux}, all plugged'],
+    ['04-fitted-{hose}-{press}-{temp}.jpg?v=3', 'Block mount in position on the block of a 3D-scanned RB26, with {hose} fittings and both sensor ports plugged'],
+    ['05-engine-{hose}.jpg?v=3', 'The whole 3D-scanned RB26 from the intake side, with the block mount on the factory oil filter position'],
   ],
 },
 {
