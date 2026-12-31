@@ -136,8 +136,8 @@ window.BNR_PRODUCTS = [
     ] },
   ],
   specs: [
-    ['Coils', 'Designed for genuine Nissan R35 GT-R coils, with the igniter built in'],
-    ['Stalks', 'Shorter than the standard R35 stalks, so the coils sit lower'],
+    ['Coils', 'Six genuine Nissan R35 GT-R coils with the igniter built in, included in the kit'],
+    ['Stalks', 'Six short stalks, included in the kit. They replace the standard R35 stalks so the coils sit lower'],
     ['Bracket', '6061-T6 aluminium, CNC machined'],
     ['Finish', 'Black anodised with bright cut edges, laser etched BNR logo and front arrow'],
     ['Mounting', 'Four M8 stainless socket head cap screws, flush with the bracket, on machined aluminium posts'],
