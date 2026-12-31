@@ -27,6 +27,8 @@
 //   // '01-hero-{build}.jpg' loads 01-hero-dual-cas.jpg, using the choice ids in order.
 //   // A choice can also carry a kit: { folder, fits, summary, specs, images }, which replaces the product's own
 //   // when it is picked. See the coil conversion kit. Its folder also works as a link: products.html#folder
+//   // A kit or a note can also be a function of the choice ids, when it depends on more than one choice. See the air conditioning kit.
+//   // compare: { title, columns, rows, note } adds a comparison table. See the air conditioning kit.
 //   options: [
 //     { name: 'Triggers', choices: [
 //       { id: 'dual', label: 'Dual trigger', note: 'One sentence on who it suits.' },
@@ -38,68 +40,99 @@
 //   ],
 // },
 
+// The air conditioning kit comes in two sizes, each with or without its compressor. These build its specs and pictures.
+const AC = {
+  large: {
+    model: 'Sanden 4910 (TRSA12)', about: 'scroll compressor, 121 cc, 12 V clutch, for R134a',
+    belts: ['4PK880', '4PK870', '4PK930'], offAbove: '6,500', travel: '36 mm',
+    lugs: 'Four M10 bolts hold the compressor to the bracket',
+    hose: 'Hose block with standard #10 suction and #8 discharge threads, its sealing washers, and two crimp-on hose ends, so your lines can be made to suit',
+    images: full => [
+      ['01-bracket-idler.jpg?v=2', 'The one-piece machined bracket with its idler pulley and bolts'],
+      ['02-idler.jpg?v=2', 'The 75 mm ribbed idler pulley and its bearing, on the front of the bracket'],
+      ['03-tensioner.jpg?v=2', 'The tensioner from the side. The bolt underneath pulls the idler down to tighten the belt'],
+      ['04-block-bolts.jpg?v=2', 'The four block bolts on their hardened washers, set into the face of the bracket'],
+      ['05-bracket-back.jpg?v=2', 'The back of the bracket, with the four machined mounts that sit against the block'],
+      ['08-hose-block.jpg', '3D model of the hose block and sealing washers that clamp to the compressor ports'],
+      ...(full ? [['06-compressor.jpg', '3D model of the Sanden 4910 compressor on its own']] : []),
+      ['07-fitted.jpg?v=2', full ? 'The kit mounted on the exhaust side of a 3D-scanned RB26, with the belt on the balancer' : 'The kit mounted on a 3D-scanned RB26. The compressor is not included with the bracket kit'],
+    ],
+  },
+  small: {
+    model: 'Sanden TRSA05 (3375)', about: 'scroll compressor, 54 cc, 12 V clutch, for R134a',
+    belts: ['4PK890', '4PK880', '4PK940'], offAbove: '7,000', travel: '34 mm',
+    lugs: 'Three M8 bolts hold the compressor to the bracket',
+    hose: 'Machined hose block with standard #10 suction and #8 discharge threads, its O-rings and bolt, and two crimp-on hose ends, so your lines can be made to suit',
+    images: full => [
+      ['11-small-bracket-idler.jpg', 'The one-piece bracket for the small compressor, with its idler pulley and bolts'],
+      ['12-small-tensioner.jpg', 'The tensioner from the side. The bolt underneath pulls the idler down to tighten the belt'],
+      ['13-small-block-bolts.jpg', 'The face of the bracket, with four block bolts on hardened washers and three raised pads for the compressor'],
+      ['14-small-bracket-back.jpg', 'The back of the bracket, with the four machined mounts that sit against the block'],
+      ['15-small-hose-block.jpg', '3D model of the hose block for the small compressor, with its bolt'],
+      ...(full ? [['16-small-compressor.jpg', '3D model of the Sanden TRSA05 compressor on its own']] : []),
+      ['17-small-fitted.jpg', full ? 'The small compressor kit mounted on the exhaust side of a 3D-scanned RB26, with the belt on the balancer' : 'The small compressor kit mounted on a 3D-scanned RB26. The compressor is not included with the bracket kit'],
+    ],
+  },
+};
+const acKit = (size, kit) => {
+  const c = AC[size], full = kit === 'full';
+  return {
+    specs: [
+      ['In the kit', (full ? 'Compressor, bracket' : 'Bracket') + ', idler, tensioner, mounting bolts and hose fittings'],
+      ['Compressor', full ? 'New ' + c.model + ' ' + c.about : 'Not included. The bracket is made for the ' + c.model + ', 12 V, for R134a'],
+      ['Bracket', 'One piece, CNC machined from 6061-T6 aluminium'],
+      ['Mounting', 'Four bolts into the block on the exhaust side, on wide hardened washers. ' + c.lugs],
+      ['Belt', 'Four-rib (4PK), on the middle (air conditioning) row of the balancer. Choose your balancer for the length. Sizes are calculated, and other balancers may need another length'],
+      ['Idler', '75 mm ribbed pulley on a shielded ball bearing'],
+      ['Tensioner', 'Works like the factory one. A bolt from below pulls the idler down to tighten the belt, with ' + c.travel + ' of travel'],
+      ['Hose fittings', c.hose],
+      ['Gas', 'Must be degassed and regassed by a licensed air conditioning technician'],
+    ],
+    images: c.images(full),
+  };
+};
+
 window.BNR_PRODUCTS = [
 {
   id: 'rb26-ac-compressor-kit',
   name: 'RB air conditioning compressor kit',
   fits: 'all RB engines, including RB20, RB25, RB26 and RB30',
   status: 'concept',
-  summary: 'Mounts a new Sanden scroll compressor in place of the factory air conditioning compressor, on a one-piece machined bracket. The bracket bolts to the exhaust side of the block with no loose spacers to line up in the car, and the belt runs on the middle row of the balancer. Designed around a 3D scan of a real RB26. Buy it with the compressor, or as a bracket kit if you are supplying your own.',
+  summary: 'Mounts a new Sanden scroll compressor in place of the factory air conditioning compressor, on a one-piece machined bracket. Choose the full-size compressor for the strongest cooling, or the small one for less weight and much less load on the engine. Each has its own bracket, which bolts to the exhaust side of the block with no loose spacers to line up in the car. Designed around a 3D scan of a real RB26.',
   options: [
-    { name: 'Compressor', choices: [
-      { id: 'bracket', label: 'Bracket kit only', note: 'No compressor. You supply a Sanden 4910 (TRSA12), 12 V.', kit: {
-        specs: [
-          ['In the kit', 'Bracket, idler, tensioner, mounting bolts and hose fittings'],
-          ['Compressor', 'Not included. The bracket is made for the Sanden 4910 (TRSA12), 12 V, for R134a'],
-          ['Bracket', 'One piece, CNC machined from 6061-T6 aluminium'],
-          ['Mounting', 'Four bolts into the block on the exhaust side, on wide hardened washers'],
-          ['Belt', 'Four-rib (4PK), on the middle (air conditioning) row of the balancer. Choose your balancer for the length. Sizes are calculated, and other balancers may need another length'],
-          ['Idler', '75 mm ribbed pulley on a shielded ball bearing'],
-          ['Tensioner', 'Works like the factory one. A bolt from below pulls the idler down to tighten the belt, with 36 mm of travel'],
-          ['Hose fittings', 'Hose block with standard #10 suction and #8 discharge threads, its sealing washers, and two crimp-on hose ends, so your lines can be made to suit'],
-          ['Gas', 'Must be degassed and regassed by a licensed air conditioning technician'],
-        ],
-        images: [
-          ['01-bracket-idler.jpg?v=2', 'The one-piece machined bracket with its idler pulley and bolts'],
-          ['02-idler.jpg?v=2', 'The 75 mm ribbed idler pulley and its bearing, on the front of the bracket'],
-          ['03-tensioner.jpg?v=2', 'The tensioner from the side. The bolt underneath pulls the idler down to tighten the belt'],
-          ['04-block-bolts.jpg?v=2', 'The four block bolts on their hardened washers, set into the face of the bracket'],
-          ['05-bracket-back.jpg?v=2', 'The back of the bracket, with the four machined mounts that sit against the block'],
-          ['08-hose-block.jpg', '3D model of the hose block and sealing washers that clamp to the compressor ports'],
-          ['07-fitted.jpg?v=2', 'The kit mounted on a 3D-scanned RB26. The compressor is not included with the bracket kit'],
-        ],
-      } },
-      { id: 'full', label: 'With compressor', note: 'Includes a new Sanden 4910 (TRSA12) compressor.', kit: {
-        specs: [
-          ['In the kit', 'Compressor, bracket, idler, tensioner, mounting bolts and hose fittings'],
-          ['Compressor', 'New Sanden 4910 (TRSA12) scroll compressor, 121 cc, 12 V clutch, for R134a'],
-          ['Bracket', 'One piece, CNC machined from 6061-T6 aluminium'],
-          ['Mounting', 'Four bolts into the block on the exhaust side, on wide hardened washers'],
-          ['Belt', 'Four-rib (4PK), on the middle (air conditioning) row of the balancer. Choose your balancer for the length. Sizes are calculated, and other balancers may need another length'],
-          ['Idler', '75 mm ribbed pulley on a shielded ball bearing'],
-          ['Tensioner', 'Works like the factory one. A bolt from below pulls the idler down to tighten the belt, with 36 mm of travel'],
-          ['Hose fittings', 'Hose block with standard #10 suction and #8 discharge threads, its sealing washers, and two crimp-on hose ends, so your lines can be made to suit'],
-          ['Gas', 'Must be degassed and regassed by a licensed air conditioning technician'],
-        ],
-        images: [
-          ['01-bracket-idler.jpg?v=2', 'The one-piece machined bracket with its idler pulley and bolts'],
-          ['02-idler.jpg?v=2', 'The 75 mm ribbed idler pulley and its bearing, on the front of the bracket'],
-          ['03-tensioner.jpg?v=2', 'The tensioner from the side. The bolt underneath pulls the idler down to tighten the belt'],
-          ['04-block-bolts.jpg?v=2', 'The four block bolts on their hardened washers, set into the face of the bracket'],
-          ['05-bracket-back.jpg?v=2', 'The back of the bracket, with the four machined mounts that sit against the block'],
-          ['08-hose-block.jpg', '3D model of the hose block and sealing washers that clamp to the compressor ports'],
-          ['06-compressor.jpg', '3D model of the Sanden 4910 compressor on its own'],
-          ['07-fitted.jpg?v=2', 'The kit mounted on the exhaust side of a 3D-scanned RB26, with the belt on the balancer'],
-        ],
-      } },
+    { name: 'Compressor size', choices: [
+      { id: 'large', label: 'Full size (Sanden 4910)', note: 'Moves about as much gas as the factory R32 GT-R compressor. The pick for a street car in a hot climate.', kit: (size, kit) => acKit(size, kit) },
+      { id: 'small', label: 'Small (Sanden TRSA05)', note: 'Takes about 60% less engine power than the 4910, but gives only about a third of the cooling. Expect it to struggle on hot days, mostly at idle.', kit: (size, kit) => acKit(size, kit) },
+    ] },
+    { name: 'What you get', choices: [
+      { id: 'bracket', label: 'Bracket kit only', note: size => 'No compressor. You supply a ' + AC[size].model + ', 12 V. The two brackets are different, so choose the size you will use.', kit: (size, kit) => acKit(size, kit) },
+      { id: 'full', label: 'With compressor', note: size => 'Includes a new ' + AC[size].model + ' compressor.', kit: (size, kit) => acKit(size, kit) },
     ] },
     { name: 'Balancer', choices: [
-      { id: 'factory', label: 'Factory', note: 'Uses a 4PK880 belt.' },
-      { id: 'fluidampr', label: 'Fluidampr', note: 'Uses a 4PK880 belt.' },
-      { id: 'ati-small', label: 'Small ATI', note: 'Uses a 4PK870 belt.' },
-      { id: 'ati-large', label: 'Large ATI', note: 'Uses a 4PK930 belt. This balancer spins the compressor faster, so switch the air conditioning off above 6,500 rpm.' },
+      { id: 'factory', label: 'Factory', note: size => 'Uses a ' + AC[size].belts[0] + ' belt.' },
+      { id: 'fluidampr', label: 'Fluidampr', note: size => 'Uses a ' + AC[size].belts[0] + ' belt.' },
+      { id: 'ati-small', label: 'Small ATI', note: size => 'Uses a ' + AC[size].belts[1] + ' belt.' },
+      { id: 'ati-large', label: 'Large ATI', note: size => 'Uses a ' + AC[size].belts[2] + ' belt. This balancer spins the compressor faster, so switch the air conditioning off above ' + AC[size].offAbove + ' rpm.' },
     ] },
   ],
+  compare: {
+    title: 'Compressors compared with factory',
+    // The first name is the factory part. The others match the choices of the first option, in order.
+    columns: ['Factory R32 GT-R', 'Sanden 4910', 'Sanden TRSA05'],
+    rows: [
+      ['Type', 'Variable piston', 'Scroll', 'Scroll'],
+      ['Pump size', 'About 170 cc', '121 cc', '54 cc'],
+      ['Compressor pulley', '138 mm', '100 mm', '125 mm'],
+      ['Gas moved per engine turn', '100%, at full stroke', 'About 98%', 'About 35%'],
+      ['Cooling at 900 rpm idle', 'No figure found', '3.7 kW', '1.3 kW'],
+      ['Cooling at 2,000 engine rpm', 'No figure found', '8.7 kW', '3.1 kW'],
+      ['Engine power used at 2,000 engine rpm', 'No figure found', '4.3 kW', '1.7 kW'],
+      ['Weight with clutch', 'No figure found', '6.5 kg', '5.0 kg'],
+      ['Highest steady engine speed', 'No figure found', 'About 6,900 rpm', 'About 8,600 rpm'],
+      ['Highest engine speed in short bursts', 'No figure found', 'About 8,200 rpm', 'About 10,300 rpm'],
+    ],
+    note: 'Worked out for a factory-size balancer. Cooling and engine power are read from Sanden test curves, so treat them as a guide. They have not been measured in a car. The engine speeds are where each compressor reaches 10,000 rpm steady and 12,000 rpm in bursts. For the 4910, those limits come from closely related Sanden models. Factory sizes come from parts listings for the R32 GT-R compressor, and other RB cars may have a different one.',
+  },
 },
 {
   id: 'rb-oil-filter-relocation-kit',
