@@ -49,7 +49,7 @@ window.BNR_PRODUCTS = [
     ['Compressor', 'New Sanden 4910 (TRSA12) scroll compressor, 121 cc, 12 V clutch, for R134a. Included in the kit'],
     ['Bracket', 'One piece, CNC machined from 6061-T6 aluminium'],
     ['Mounting', 'Four bolts into the block on the exhaust side, on wide hardened washers'],
-    ['Belt', '4PK multi-rib, on the middle (air conditioning) row of the balancer'],
+    ['Belt', '4PK880 (four ribs, 880 mm), on the middle (air conditioning) row of the balancer. Sized for a 145 mm row, so a different size balancer may need another length'],
     ['Idler', '75 mm ribbed pulley on a shielded ball bearing'],
     ['Tensioner', 'Works like the factory one. A bolt from below pulls the idler down to tighten the belt'],
     ['Hoses', 'The ports are not in the factory position, so hoses need to be made to suit'],
