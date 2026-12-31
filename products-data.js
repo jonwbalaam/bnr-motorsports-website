@@ -25,6 +25,8 @@
 //   // Optional. Choices the customer can make. The first choice is the default.
 //   // Put {build} in a picture's name to show a different one for each build:
 //   // '01-hero-{build}.jpg' loads 01-hero-dual-cas.jpg, using the choice ids in order.
+//   // A choice can also carry a kit: { folder, fits, summary, specs, images }, which replaces the product's own
+//   // when it is picked. See the coil conversion kit. Its folder also works as a link: products.html#folder
 //   options: [
 //     { name: 'Triggers', choices: [
 //       { id: 'dual', label: 'Dual trigger', note: 'One sentence on who it suits.' },
@@ -90,70 +92,66 @@ window.BNR_PRODUCTS = [
   ],
 },
 {
-  id: 'rb-u08001-coil-kit',
-  name: 'RB26 U08001 coil conversion kit',
-  fits: 'R32, R33 and R34 GT-R, RB26DETT, with the centre cover and the hose between the cam covers removed',
+  id: 'rb-coil-kit',
+  name: 'RB26 coil conversion kit',
   status: 'concept',
-  summary: 'Fits six Hitachi U08001 coils to the RB26. The coils sit on a black machined bracket that is meant to be seen, and a plug-in loom joins them to the factory wiring. These coils have the igniter built in, so the R32 and R33 looms plug in where the separate factory igniter did. The coil spacing is set from a 3D scan of a real RB26. Choose your car and the pictures will change to match.',
   options: [
+    { name: 'Coils', pictures: false, choices: [
+      { label: 'Hitachi U08001', note: 'Sits higher, on a bracket made to be seen. The factory centre cover stays off.', kit: {
+        folder: 'rb-u08001-coil-kit',
+        fits: 'R32, R33 and R34 GT-R, RB26DETT, with the centre cover and the hose between the cam covers removed',
+        summary: 'Fits six Hitachi U08001 coils to the RB26. The coils sit on a black machined bracket that is meant to be seen, and a plug-in loom joins them to the factory wiring. These coils have the igniter built in, so the R32 and R33 looms plug in where the separate factory igniter did. The coil spacing is set from a 3D scan of a real RB26. Choose your coils and your car, and the pictures will change to match.',
+        specs: [
+          ['Coils', 'Six genuine Hitachi U08001, included in the kit'],
+          ['Bracket', '6061-T6 aluminium, CNC machined'],
+          ['Finish', 'Black anodised with bright cut edges, laser etched BNR logo and front arrow'],
+          ['Mounting', 'Four M8 stainless socket head cap screws, flush with the bracket, on machined aluminium posts'],
+          ['Breathers', 'The factory hose between the cam covers runs only a few millimetres above coil 5, so plan to re-route the breathers, for example to a catch can'],
+          ['Loom', 'Sealed 3-pin plug for each coil, with an earth strap to the cylinder head'],
+          ['ECU', 'Needs a coil dwell setting to suit these coils'],
+        ],
+        images: [
+          ['06-fitted-{build}.jpg?v=head2', 'Kit shown in position on a 3D-scanned RB26, with the centre cover and breather hose removed. The area under the coils is modelled from photos and measurements, not scanned. {build}'],
+          ['09-front.jpg?v=head2', 'Front of the bracket on the 3D-scanned RB26, with the front arrow and a flush M8 socket head cap screw'],
+          ['04-detail.jpg?v=head2', 'Close-up of the BNR logo, bright cut edges and socket head cap screws, with the kit on the engine'],
+          ['08-above-{build}.jpg?v=head2', 'Kit on the 3D-scanned RB26 from above, with the loom leaving at the back of the engine. {build}'],
+          ['07-engine-{build}.jpg?v=head2', 'The whole 3D-scanned RB26 with the coil kit in position between the cam covers. {build}'],
+          ['01-kit-{build}.jpg?v=head2', 'Six black coils on the BNR bracket with the wiring loom connected. {build}'],
+          ['02-top-{build}.jpg?v=head2', 'Kit from above, showing the loom running along the bracket to each coil. {build}'],
+          ['03-loom-{build}.jpg?v=scan', 'The whole wiring loom laid out, with six coil plugs, the factory plug connection and the earth lead. {build}'],
+          ['05-bracket.jpg?v=head2', 'Black bracket on its own, with its posts, bolts, logo and front arrow'],
+        ],
+      } },
+      { label: 'Nissan R35 GT-R', note: 'Sits lower, on short stalks. The aim is to refit the factory centre cover, still to be proven on a real engine.', kit: {
+        folder: 'rb-r35-coil-kit',
+        fits: 'R32, R33 and R34 GT-R, RB26DETT',
+        summary: 'Fits genuine Nissan R35 GT-R coils to the RB26. Short coil stalks and a low bracket keep the coils down between the cam covers. The aim is to let the factory centre cover go back on, which we still have to prove on a real engine. A plug-in loom joins the coils to the factory wiring. Choose your coils and your car, and the pictures will change to match.',
+        specs: [
+          ['Coils', 'Six genuine Nissan R35 GT-R coils with the igniter built in, included in the kit'],
+          ['Stalks', 'Six short stalks, included in the kit. They replace the standard R35 stalks so the coils sit lower'],
+          ['Bracket', '6061-T6 aluminium, CNC machined'],
+          ['Finish', 'Black anodised with bright cut edges, laser etched BNR logo and front arrow'],
+          ['Mounting', 'Four M8 stainless socket head cap screws, flush with the bracket, on machined aluminium posts'],
+          ['Loom', 'Sealed 3-pin plug for each coil, with an earth strap to the cylinder head'],
+          ['ECU', 'Needs a coil dwell setting to suit these coils'],
+        ],
+        images: [
+          ['01-fitted-{build}.jpg', 'Kit shown in position on a 3D-scanned RB26, with the centre cover and breather hose removed. The area under the coils is modelled from photos and measurements, not scanned. {build}'],
+          ['04-detail.jpg', 'Close-up of the R35 coils, BNR logo and bright cut edges, with the kit on the engine'],
+          ['02-front.jpg', 'Front of the kit on the 3D-scanned RB26, with the front arrow on the bracket'],
+          ['05-above-{build}.jpg', 'Kit on the 3D-scanned RB26 from above, with the loom leaving at the back of the engine. {build}'],
+          ['03-coil.jpg', 'Close-up of an R35 coil on the bracket, with its plug connected and the short stalk below. The coil is modelled from photos'],
+          ['06-kit-{build}.jpg', 'Six R35 coils on the BNR bracket with the wiring loom connected. {build}'],
+          ['07-loom-{build}.jpg', 'The whole wiring loom, with six coil plugs, the factory plug connection and the earth lead. {build}'],
+          ['08-bracket.jpg', 'Black bracket on its own, with its posts, bolts, logo and front arrow'],
+        ],
+      } },
+    ] },
     { name: 'Wiring loom', choices: [
       { id: 'r32', label: 'R32 GT-R', note: 'Factory 6-pin igniter plug, with a grey 3-pin plug for power. The factory igniter is removed.' },
       { id: 'r33', label: 'R33 GT-R', note: 'Factory 6-pin igniter plug, with a black 2-pin plug for power. The factory igniter is removed.' },
       { id: 'r34', label: 'R34 GT-R', note: 'One black 8-pin plug carries the triggers and power. The R34 has no separate igniter to remove.' },
     ] },
-  ],
-  specs: [
-    ['Coils', 'Six genuine Hitachi U08001, included in the kit'],
-    ['Bracket', '6061-T6 aluminium, CNC machined'],
-    ['Finish', 'Black anodised with bright cut edges, laser etched BNR logo and front arrow'],
-    ['Mounting', 'Four M8 stainless socket head cap screws, flush with the bracket, on machined aluminium posts'],
-    ['Breathers', 'The factory hose between the cam covers runs only a few millimetres above coil 5, so plan to re-route the breathers, for example to a catch can'],
-    ['Loom', 'Sealed 3-pin plug for each coil, with an earth strap to the cylinder head'],
-    ['ECU', 'Needs a coil dwell setting to suit these coils'],
-  ],
-  images: [
-    ['06-fitted-{build}.jpg?v=head2', 'Kit shown in position on a 3D-scanned RB26, with the centre cover and breather hose removed. The area under the coils is modelled from photos and measurements, not scanned. {build}'],
-    ['09-front.jpg?v=head2', 'Front of the bracket on the 3D-scanned RB26, with the front arrow and a flush M8 socket head cap screw'],
-    ['04-detail.jpg?v=head2', 'Close-up of the BNR logo, bright cut edges and socket head cap screws, with the kit on the engine'],
-    ['08-above-{build}.jpg?v=head2', 'Kit on the 3D-scanned RB26 from above, with the loom leaving at the back of the engine. {build}'],
-    ['07-engine-{build}.jpg?v=head2', 'The whole 3D-scanned RB26 with the coil kit in position between the cam covers. {build}'],
-    ['01-kit-{build}.jpg?v=head2', 'Six black coils on the BNR bracket with the wiring loom connected. {build}'],
-    ['02-top-{build}.jpg?v=head2', 'Kit from above, showing the loom running along the bracket to each coil. {build}'],
-    ['03-loom-{build}.jpg?v=scan', 'The whole wiring loom laid out, with six coil plugs, the factory plug connection and the earth lead. {build}'],
-    ['05-bracket.jpg?v=head2', 'Black bracket on its own, with its posts, bolts, logo and front arrow'],
-  ],
-},
-{
-  id: 'rb-r35-coil-kit',
-  name: 'RB26 R35 coil conversion kit',
-  fits: 'R32, R33 and R34 GT-R, RB26DETT',
-  status: 'concept',
-  summary: 'Fits genuine Nissan R35 GT-R coils to the RB26. Short coil stalks and a low bracket keep the coils down between the cam covers. The aim is to let the factory centre cover go back on, which we still have to prove on a real engine. A plug-in loom joins the coils to the factory wiring. Choose your car and the pictures will change to match.',
-  options: [
-    { name: 'Wiring loom', choices: [
-      { id: 'r32', label: 'R32 GT-R', note: 'Factory 6-pin igniter plug, with a grey 3-pin plug for power. The factory igniter is removed.' },
-      { id: 'r33', label: 'R33 GT-R', note: 'Factory 6-pin igniter plug, with a black 2-pin plug for power. The factory igniter is removed.' },
-      { id: 'r34', label: 'R34 GT-R', note: 'One black 8-pin plug carries the triggers and power. The R34 has no separate igniter to remove.' },
-    ] },
-  ],
-  specs: [
-    ['Coils', 'Six genuine Nissan R35 GT-R coils with the igniter built in, included in the kit'],
-    ['Stalks', 'Six short stalks, included in the kit. They replace the standard R35 stalks so the coils sit lower'],
-    ['Bracket', '6061-T6 aluminium, CNC machined'],
-    ['Finish', 'Black anodised with bright cut edges, laser etched BNR logo and front arrow'],
-    ['Mounting', 'Four M8 stainless socket head cap screws, flush with the bracket, on machined aluminium posts'],
-    ['Loom', 'Sealed 3-pin plug for each coil, with an earth strap to the cylinder head'],
-    ['ECU', 'Needs a coil dwell setting to suit these coils'],
-  ],
-  images: [
-    ['01-fitted-{build}.jpg', 'Kit shown in position on a 3D-scanned RB26, with the centre cover and breather hose removed. The area under the coils is modelled from photos and measurements, not scanned. {build}'],
-    ['04-detail.jpg', 'Close-up of the R35 coils, BNR logo and bright cut edges, with the kit on the engine'],
-    ['02-front.jpg', 'Front of the kit on the 3D-scanned RB26, with the front arrow on the bracket'],
-    ['05-above-{build}.jpg', 'Kit on the 3D-scanned RB26 from above, with the loom leaving at the back of the engine. {build}'],
-    ['03-coil.jpg', 'Close-up of an R35 coil on the bracket, with its plug connected and the short stalk below. The coil is modelled from photos'],
-    ['06-kit-{build}.jpg', 'Six R35 coils on the BNR bracket with the wiring loom connected. {build}'],
-    ['07-loom-{build}.jpg', 'The whole wiring loom, with six coil plugs, the factory plug connection and the earth lead. {build}'],
-    ['08-bracket.jpg', 'Black bracket on its own, with its posts, bolts, logo and front arrow'],
   ],
 },
 {

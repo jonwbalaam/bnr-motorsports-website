@@ -220,39 +220,52 @@
 
   function card(p, index) {
     // With options, {build} in a file name or description becomes the ids or labels of the current choices.
-    const fill = (text, key, gap) => text.replace('{build}', (p.options || []).map(o => o.pick[key]).join(gap));
-    const picks = () => (p.images || []).map(([file, alt]) => ({ src: 'assets/products/' + p.id + '/' + fill(file, 'id', '-'), alt: fill(alt, 'label', ', ') }));
-    for (const o of p.options || []) o.pick = o.choices[0];
-    let pics = picks(), current = 0, redraw = () => {};
+    // Options marked pictures: false look the same in every picture, so they are left out.
+    const fill = (text, key, gap) => text.replace('{build}', (p.options || []).filter(o => o.pictures !== false).map(o => o.pick[key]).join(gap));
+    for (const o of p.options || []) o.pick = o.choices.find(c => c.kit?.folder && '#' + c.kit.folder === location.hash) || o.choices[0];
+    // A choice with a kit swaps in its own fits, summary, specs and pictures.
+    const kit = () => Object.assign({}, p, ...(p.options || []).map(o => o.pick.kit));
+    const picks = () => (kit().images || []).map(([file, alt]) => ({ src: 'assets/products/' + (kit().folder || p.id) + '/' + fill(file, 'id', '-'), alt: fill(alt, 'label', ', ') }));
+    let pics = picks(), current = 0;
     const media = el('div');
+    const main = el('img', { width: 1600, height: 1200, loading: index ? 'lazy' : 'eager' });
+    const thumbs = el('div', { className: 'thumbs' });
+    const show = i => {
+      current = i; main.src = pics[i].src; main.alt = pics[i].alt;
+      [...thumbs.children].forEach((b, n) => { b.ariaPressed = String(n === i); });
+    };
+    const drawThumbs = () => {
+      thumbs.replaceChildren(...pics.map((pic, i) => {
+        const b = el('button', { type: 'button', ariaLabel: 'Show: ' + pic.alt }, el('img', { alt: '', loading: 'lazy', src: pic.src }));
+        b.onclick = () => show(i);
+        return b;
+      }));
+      thumbs.hidden = pics.length < 2;
+      show(current);
+    };
+    const redraw = swapped => {
+      if (!pics.length) return;
+      pics = picks();
+      if (swapped) { current = 0; return drawThumbs(); }
+      show(current);
+      [...thumbs.children].forEach((b, i) => { b.firstChild.src = pics[i].src; b.ariaLabel = 'Show: ' + pics[i].alt; });
+    };
     if (pics.length) {
-      const views = [];
-      const main = el('img', { alt: pics[0].alt, width: 1600, height: 1200, loading: index ? 'lazy' : 'eager', src: pics[0].src });
-      media.append(el('div', { className: 'stage' }, main));
-      redraw = () => {
-        pics = picks();
-        main.src = pics[current].src; main.alt = pics[current].alt;
-        views.forEach((b, i) => { b.firstChild.src = pics[i].src; b.ariaLabel = 'Show: ' + pics[i].alt; });
-      };
-      if (pics.length > 1) {
-        const thumbs = el('div', { className: 'thumbs' });
-        pics.forEach((pic, i) => {
-          const b = el('button', { type: 'button', ariaLabel: 'Show: ' + pic.alt, ariaPressed: String(i === 0) },
-            el('img', { alt: '', loading: 'lazy', src: pic.src }));
-          b.onclick = () => {
-            current = i; main.src = pics[i].src; main.alt = pics[i].alt;
-            for (const other of thumbs.children) other.ariaPressed = String(other === b);
-          };
-          views.push(b);
-          thumbs.append(b);
-        });
-        media.append(thumbs);
-      }
+      media.append(el('div', { className: 'stage' }, main), thumbs);
+      drawThumbs();
     }
     const [label, note] = STATUS[p.status] || STATUS.concept;
-    const intro = el('div', { className: 'intro' }, el('h2', { textContent: p.name }));
-    if (p.fits) intro.append(el('p', { className: 'fits', textContent: 'For ' + p.fits }));
-    intro.append(el('p', { className: 'summary', textContent: p.summary }));
+    const fits = el('p', { className: 'fits' }), summary = el('p', { className: 'summary' }), specs = el('dl');
+    const words = () => {
+      const k = kit();
+      fits.textContent = 'For ' + k.fits; fits.hidden = !k.fits;
+      summary.textContent = k.summary;
+      specs.replaceChildren(...(k.specs || []).map(([name, value]) =>
+        el('div', {}, el('dt', { textContent: name }), el('dd', { textContent: value }))));
+      specs.hidden = !specs.children.length;
+    };
+    words();
+    const intro = el('div', { className: 'intro' }, el('h2', { textContent: p.name }), fits, summary);
     const info = el('div');
     (p.options || []).forEach((o, n) => {
       const note = el('p', { textContent: o.pick.note });
@@ -260,14 +273,11 @@
       info.append(el('fieldset', { className: 'options' }, el('legend', { textContent: o.name }),
         el('div', { className: 'choices' }, ...o.choices.map(c => {
           const radio = el('input', { type: 'radio', name: p.id + '-' + n, checked: c === o.pick, autocomplete: 'off' });
-          radio.onchange = () => { o.pick = c; note.textContent = c.note; redraw(); showBuild(); };
+          radio.onchange = () => { o.pick = c; note.textContent = c.note; if (c.kit) words(); redraw(c.kit); showBuild(); };
           return el('label', {}, radio, c.label);
         })), note));
     });
-    if (p.specs && p.specs.length) {
-      info.append(el('dl', {}, ...p.specs.map(([k, v]) =>
-        el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v })))));
-    }
+    info.append(specs);
     info.append(el('p', { className: 'status' }, el('b', { textContent: label }), ' ' + note));
     const ask = el('a', { className: 'btn', href: '#enquire', textContent: p.options ? 'Enquire about this build' : 'Enquire about this part' });
     ask.onclick = () => { $('#part').value = p.name; showBuild(); };
@@ -289,7 +299,12 @@
   $('#part').onchange = showBuild;
   showBuild();
   // Cards are added after load, so a shared link such as products.html#part-id needs a nudge.
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  // A link to a kit that is now a choice, such as #rb-r35-coil-kit, goes to the product that holds it.
+  if (location.hash) {
+    const id = location.hash.slice(1);
+    const holder = products.find(p => p.options?.some(o => o.choices.some(c => c.kit?.folder === id)));
+    document.getElementById(holder ? holder.id : id)?.scrollIntoView({ behavior: 'instant' });
+  }
 
   const menu = $('.menu-btn');
   menu.onclick = () => { menu.ariaExpanded = String($('#links').classList.toggle('open')); };
