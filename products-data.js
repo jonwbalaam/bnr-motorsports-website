@@ -45,7 +45,7 @@
 const AC = {
   large: {
     model: 'Sanden 4910 (TRSA12)', about: 'scroll compressor, 121 cc, 12 V clutch, for R134a',
-    belts: ['4PK880', '4PK870', '4PK930'], offAbove: '6,500', travel: '36 mm',
+    belts: ['4PK880', '4PK870', '4PK930'], cutAt: ['6,900', '7,200', '5,600'], maxRpm: ['8,200', '8,600', '6,700'], travel: '36 mm',
     lugs: 'Four M10 bolts hold the compressor to the bracket',
     hose: 'Hose block with standard #10 suction and #8 discharge threads, its sealing washers, and two crimp-on hose ends, so your lines can be made to suit',
     images: full => [
@@ -62,7 +62,7 @@ const AC = {
   },
   small: {
     model: 'Sanden TRSA05 (3375)', about: 'scroll compressor, 54 cc, 12 V clutch, for R134a',
-    belts: ['4PK890', '4PK880', '4PK940'], offAbove: '7,000', travel: '34 mm',
+    belts: ['4PK890', '4PK880', '4PK940'], cutAt: ['8,600', '9,000', '7,000'], maxRpm: ['9,800', '10,300', '7,900'], travel: '34 mm',
     lugs: 'Three M8 bolts hold the compressor to the bracket',
     hose: 'Machined hose block with standard #10 suction and #8 discharge threads, its O-rings and bolt, and two crimp-on hose ends, so your lines can be made to suit',
     images: full => [
@@ -77,6 +77,9 @@ const AC = {
     ],
   },
 };
+// Belt and engine speeds for a balancer, in the order the lists above use: factory size, small ATI, large ATI.
+// Above cutAt the compressor passes 10,000 rpm. Above maxRpm its pulley passes 12,000 rpm or the idler bearing passes 19,000 rpm.
+const acBalancer = (size, i) => 'Comes with a ' + AC[size].belts[i] + ' belt. Maximum engine speed ' + AC[size].maxRpm[i] + ' rpm, with the air conditioning on or off. Set the ECU to switch the compressor clutch off above about ' + AC[size].cutAt[i] + ' rpm.';
 const acKit = (size, kit) => {
   const c = AC[size], full = kit === 'full';
   return {
@@ -88,6 +91,8 @@ const acKit = (size, kit) => {
       ['Belt', 'Included. Four-rib (4PK), on the middle (air conditioning) row of the balancer. Choose your balancer for the length. Sizes are calculated, and other balancers may need another length'],
       ['Idler', '75 mm ribbed pulley on a shielded ball bearing'],
       ['Tensioner', 'Works like the factory one. A bolt from below pulls the idler down to tighten the belt, with ' + c.travel + ' of travel'],
+      ['Maximum engine speed', c.maxRpm[0] + ' rpm with a factory or Fluidampr balancer, ' + c.maxRpm[1] + ' rpm with a small ATI and ' + c.maxRpm[2] + ' rpm with a large ATI. The compressor pulley and idler keep turning with the belt, so this applies with the air conditioning on or off'],
+      ['High-rpm clutch cut', 'Common practice when tuning. The ECU switches the compressor clutch off above a set rpm, which takes unnecessary strain off the compressor and frees up engine power. Ask your tuner to set it at about ' + c.cutAt[0] + ' rpm, or ' + c.cutAt[2] + ' rpm with a large ATI balancer'],
       ['Hose fittings', c.hose],
       ['Gas', 'Must be degassed and regassed by a licensed air conditioning technician'],
     ],
@@ -112,10 +117,10 @@ window.BNR_PRODUCTS = [
       { id: 'full', label: 'With compressor', note: size => 'Includes a new ' + AC[size].model + ' compressor.', kit: (size, kit) => acKit(size, kit) },
     ] },
     { name: 'Balancer', choices: [
-      { id: 'factory', label: 'Factory', note: size => 'Comes with a ' + AC[size].belts[0] + ' belt.' },
-      { id: 'fluidampr', label: 'Fluidampr', note: size => 'Comes with a ' + AC[size].belts[0] + ' belt.' },
-      { id: 'ati-small', label: 'Small ATI', note: size => 'Comes with a ' + AC[size].belts[1] + ' belt.' },
-      { id: 'ati-large', label: 'Large ATI', note: size => 'Comes with a ' + AC[size].belts[2] + ' belt. This balancer spins the compressor faster, so switch the air conditioning off above ' + AC[size].offAbove + ' rpm.' },
+      { id: 'factory', label: 'Factory', note: size => acBalancer(size, 0) },
+      { id: 'fluidampr', label: 'Fluidampr', note: size => acBalancer(size, 0) },
+      { id: 'ati-small', label: 'Small ATI', note: size => acBalancer(size, 1) },
+      { id: 'ati-large', label: 'Large ATI', note: size => acBalancer(size, 2) },
     ] },
   ],
   compare: {
@@ -131,10 +136,10 @@ window.BNR_PRODUCTS = [
       ['Cooling at 2,000 engine rpm', 'No figure found', '8.7 kW', '3.1 kW'],
       ['Engine power used at 2,000 engine rpm', 'No figure found', '4.3 kW', '1.7 kW'],
       ['Weight with clutch', 'No figure found', '6.5 kg', '5.0 kg'],
-      ['Highest steady engine speed', 'No figure found', 'About 6,900 rpm', 'About 8,600 rpm'],
-      ['Highest engine speed in short bursts', 'No figure found', 'About 8,200 rpm', 'About 10,300 rpm'],
+      ['Switch the clutch off above', 'No figure found', 'About 6,900 rpm', 'About 8,600 rpm'],
+      ['Maximum engine speed', 'No figure found', 'About 8,200 rpm', 'About 9,800 rpm'],
     ],
-    note: 'Worked out for a factory-size balancer. Cooling and engine power are read from Sanden test curves, so treat them as a guide. They have not been measured in a car. The engine speeds are where each compressor reaches 10,000 rpm steady and 12,000 rpm in bursts. For the 4910, those limits come from closely related Sanden models. Factory sizes come from parts listings for the R32 GT-R compressor, and other RB cars may have a different one.',
+    note: 'Worked out for a factory-size balancer. Cooling and engine power are read from Sanden test curves, so treat them as a guide. They have not been measured in a car. The clutch should switch off where the compressor reaches its 10,000 rpm steady limit. Maximum engine speed is where the compressor pulley reaches 12,000 rpm or the idler bearing reaches its 19,000 rpm rating, whichever comes first. For the 4910, the compressor limits come from closely related Sanden models. Factory sizes come from parts listings for the R32 GT-R compressor, and other RB cars may have a different one.',
   },
 },
 {
