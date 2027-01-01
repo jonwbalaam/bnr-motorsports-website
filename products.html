@@ -98,13 +98,18 @@
   .panel button{ grid-column:1 / -1; justify-self:end; margin-top:12px; min-height:40px; padding:8px 20px; font:500 13.5px 'Sora',sans-serif; color:var(--ink); background:none; border:1px solid var(--input); border-radius:4px; cursor:pointer; }
   .panel button:hover{ border-color:var(--muted); }
   .compare{ grid-column:1 / -1; }
-  .compare summary{ display:inline-block; list-style:none; font:500 13.5px/1.5 'Sora',sans-serif; color:var(--ink); border:1px solid var(--input); border-radius:4px; padding:11px 20px; cursor:pointer; }
+  /* A drop-down bar the full width of the page. The table opens in a box joined to it. */
+  .compare summary{ display:flex; align-items:center; gap:12px; list-style:none; font-size:15px; font-weight:500; line-height:1.4; color:#fff; background:var(--panel); border:1px solid var(--input); border-radius:4px; padding:14px 18px; cursor:pointer; }
   .compare summary::-webkit-details-marker{ display:none; }
-  .compare summary::after{ content:''; display:inline-block; width:7px; height:7px; margin:0 2px 3px 12px; border:solid var(--muted); border-width:0 1.6px 1.6px 0; transform:rotate(45deg); }
-  .compare[open] summary::after{ margin-bottom:-1px; transform:rotate(225deg); }
+  .compare summary span{ margin-left:auto; flex:none; font-size:13.5px; font-weight:400; color:var(--lamp); }
+  .compare summary span + span, .compare[open] summary span:first-of-type{ display:none; }
+  .compare[open] summary span + span{ display:block; }
+  .compare summary::after{ content:''; flex:none; width:8px; height:8px; margin:-5px 3px 0 0; border:solid var(--lamp); border-width:0 2px 2px 0; transform:rotate(45deg); }
+  .compare[open] summary::after{ margin-top:5px; transform:rotate(225deg); }
   .compare summary:hover{ border-color:var(--muted); }
-  .compare[open] summary{ margin-bottom:18px; }
-  .compare table{ width:100%; border-collapse:collapse; table-layout:fixed; font-size:14px; line-height:1.5; border-top:1px solid var(--card); }
+  .compare[open] summary{ border-radius:4px 4px 0 0; }
+  .sheet{ border:1px solid var(--input); border-top:0; border-radius:0 0 4px 4px; padding:0 18px 18px; }
+  .compare table{ width:100%; border-collapse:collapse; table-layout:fixed; font-size:14px; line-height:1.5; }
   .compare th, .compare td{ text-align:left; vertical-align:top; font-weight:400; padding:11px 16px; border-bottom:1px solid var(--card); }
   .compare tr > :first-child{ padding-left:0; color:var(--muted); }
   .compare thead th{ font-weight:500; color:#fff; }
@@ -143,6 +148,7 @@
   footer div div{ display:flex; flex-wrap:wrap; gap:12px 26px; }
 
   @media (max-width:620px){
+    .sheet{ padding:0 10px 14px; }
     .compare table, .compare thead, .compare tbody{ display:block; }
     .compare tr{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-bottom:1px solid var(--card); }
     .compare th, .compare td{ border:0; padding:8px 8px 11px; font-size:13px; }
@@ -311,12 +317,12 @@
 
   function table({ title, columns, rows, note }) {
     const row = (first, ...cells) => el('tr', {}, first, ...cells);
-    return el('details', { className: 'compare' }, el('summary', { textContent: title }),
-      el('table', {},
+    return el('details', { className: 'compare' }, el('summary', {}, title, el('span', { textContent: 'Show table' }), el('span', { textContent: 'Hide table' })),
+      el('div', { className: 'sheet' }, el('table', {},
         el('thead', {}, row(el('td'), ...columns.map(c => el('th', { scope: 'col', textContent: c })))),
         el('tbody', {}, ...rows.map(([name, ...cells]) =>
           row(el('th', { scope: 'row', textContent: name }), ...cells.map(c => el('td', { textContent: c })))))),
-      el('p', { textContent: note }));
+      el('p', { textContent: note })));
   }
 
   function card(p) {
