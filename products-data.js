@@ -49,6 +49,8 @@ const AC = {
     lugs: 'Four M10 bolts hold the compressor to the bracket',
     hose: 'Hose block with standard #10 suction and #8 discharge threads, its sealing washers, and two crimp-on hose ends, so your lines can be made to suit',
     images: full => [
+      ['09-kit-' + (full ? 'full' : 'bracket') + '.jpg', full ? 'Everything in the full-size kit laid out, including the compressor' : 'Everything in the full-size bracket kit laid out, without a compressor'],
+      ['07-fitted.jpg?v=2', full ? 'The kit mounted on the exhaust side of a 3D-scanned RB26, with the belt on the balancer' : 'The kit mounted on a 3D-scanned RB26. The compressor is not included with the bracket kit'],
       ['01-bracket-idler.jpg?v=2', 'The one-piece machined bracket with its idler pulley and bolts'],
       ['02-idler.jpg?v=2', 'The 75 mm ribbed idler pulley and its bearing, on the front of the bracket'],
       ['03-tensioner.jpg?v=2', 'The tensioner from the side. The bolt underneath pulls the idler down to tighten the belt'],
@@ -56,7 +58,6 @@ const AC = {
       ['05-bracket-back.jpg?v=2', 'The back of the bracket, with the four machined mounts that sit against the block'],
       ['08-hose-block.jpg', '3D model of the hose block and sealing washers that clamp to the compressor ports'],
       ...(full ? [['06-compressor.jpg', '3D model of the Sanden 4910 compressor on its own']] : []),
-      ['07-fitted.jpg?v=2', full ? 'The kit mounted on the exhaust side of a 3D-scanned RB26, with the belt on the balancer' : 'The kit mounted on a 3D-scanned RB26. The compressor is not included with the bracket kit'],
     ],
   },
   small: {
@@ -65,13 +66,14 @@ const AC = {
     lugs: 'Three M8 bolts hold the compressor to the bracket',
     hose: 'Machined hose block with standard #10 suction and #8 discharge threads, its O-rings and bolt, and two crimp-on hose ends, so your lines can be made to suit',
     images: full => [
+      ['18-small-kit-' + (full ? 'full' : 'bracket') + '.jpg', full ? 'Everything in the small kit laid out, including the compressor' : 'Everything in the small bracket kit laid out, without a compressor'],
+      ['17-small-fitted.jpg', full ? 'The small compressor kit mounted on the exhaust side of a 3D-scanned RB26, with the belt on the balancer' : 'The small compressor kit mounted on a 3D-scanned RB26. The compressor is not included with the bracket kit'],
       ['11-small-bracket-idler.jpg', 'The one-piece bracket for the small compressor, with its idler pulley and bolts'],
       ['12-small-tensioner.jpg', 'The tensioner from the side. The bolt underneath pulls the idler down to tighten the belt'],
       ['13-small-block-bolts.jpg', 'The face of the bracket, with four block bolts on hardened washers and three raised pads for the compressor'],
       ['14-small-bracket-back.jpg', 'The back of the bracket, with the four machined mounts that sit against the block'],
       ['15-small-hose-block.jpg', '3D model of the hose block for the small compressor, with its bolt'],
       ...(full ? [['16-small-compressor.jpg', '3D model of the Sanden TRSA05 compressor on its own']] : []),
-      ['17-small-fitted.jpg', full ? 'The small compressor kit mounted on the exhaust side of a 3D-scanned RB26, with the belt on the balancer' : 'The small compressor kit mounted on a 3D-scanned RB26. The compressor is not included with the bracket kit'],
     ],
   },
 };
