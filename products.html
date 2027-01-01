@@ -251,8 +251,9 @@
     // With options, {build} in a file name or description becomes the ids or labels of the current choices.
     // Options marked pictures: false look the same in every picture, so they are left out.
     // An option with a key can also be named on its own: {hose} becomes the current choice of the option with key: 'hose'.
+    // {port1:plug} takes that choice's plug instead, for choices that share a picture.
     const fill = (text, key, gap) => text.replace('{build}', (p.options || []).filter(o => o.pictures !== false).map(o => o.pick[key]).join(gap))
-      .replace(/\{(\w+)\}/g, (all, name) => (p.options || []).find(o => o.key === name)?.pick[key] ?? all);
+      .replace(/\{(\w+)(?::(\w+))?\}/g, (all, name, other) => (p.options || []).find(o => o.key === name)?.pick[other || key] ?? all);
     for (const o of p.options || []) o.pick = o.choices.find(c => c.kit?.folder && '#' + c.kit.folder === location.hash) || o.choices[0];
     // A kit or note can be a function of all the choice ids, for parts that depend on more than one choice.
     const value = v => typeof v === 'function' ? v(...p.options.map(o => o.pick.id)) : v;
