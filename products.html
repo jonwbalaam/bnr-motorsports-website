@@ -74,15 +74,27 @@
   dl{ margin:0; border-top:1px solid var(--card); font-size:14px; line-height:1.5; }
   dl div{ display:grid; grid-template-columns:minmax(90px,.7fr) 1.3fr; gap:16px; padding:11px 0; border-bottom:1px solid var(--card); }
   dt{ color:var(--muted); } dd{ margin:0; font-weight:400; overflow-wrap:anywhere; }
-  .options{ border:0; margin:0 0 20px; padding:0; min-width:0; }
-  .options legend{ padding:0 0 9px; font-size:14px; color:var(--muted); }
-  .choices{ display:flex; flex-wrap:wrap; gap:10px; }
-  .choices label{ display:block; position:relative; flex:1 1 150px; font-size:14px; line-height:1.4; text-align:center; color:var(--ink); background:var(--panel); border:1px solid var(--input); border-radius:4px; padding:12px 14px; cursor:pointer; }
-  .choices label:hover{ border-color:var(--muted); }
-  .choices label:has(:checked){ border-color:var(--lamp); box-shadow:inset 0 0 0 1px var(--lamp); }
-  .choices label:has(:focus-visible){ outline:2px solid var(--lamp); outline-offset:3px; }
-  .choices input{ position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; opacity:0; cursor:pointer; }
-  .options p{ font-size:13.5px; line-height:1.6; margin-top:9px; }
+  .options{ margin:0 0 16px; color-scheme:dark; }
+  .options > label, .options > .name{ display:grid; gap:7px; font-size:14px; color:var(--muted); }
+  .options > .name{ margin-bottom:7px; }
+  .options select, .ports summary{ font:400 16px/1.45 'Sora',sans-serif; color:var(--ink); border:1px solid var(--input); border-radius:4px; padding:11px 40px 11px 14px; cursor:pointer; appearance:none; background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%239aa0ad' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center/12px 8px; }
+  .options select{ text-overflow:ellipsis; }
+  .options select:hover, .ports summary:hover, .ports[open] summary{ border-color:var(--muted); }
+  .options p{ font-size:13.5px; line-height:1.55; margin-top:7px; }
+  /* Ports that belong together share one drop-down, with a column for each port. */
+  .ports{ position:relative; }
+  .ports summary{ list-style:none; font-size:15px; }
+  .ports summary::-webkit-details-marker{ display:none; }
+  .ports summary span{ display:flex; flex-wrap:wrap; gap:0 8px; }
+  .ports summary i{ font-style:normal; font-weight:300; color:var(--muted); }
+  .panel{ position:absolute; z-index:1; inset:calc(100% + 6px) 0 auto; display:grid; grid-template-columns:1fr 1fr; gap:0 14px; padding:14px; background:var(--panel); border:1px solid var(--muted); border-radius:4px; box-shadow:0 24px 50px rgba(0,0,0,.6); }
+  .panel fieldset{ border:0; margin:0; padding:0; min-width:0; }
+  .panel legend{ padding:0 0 6px; font-size:14px; font-weight:500; color:#fff; }
+  .panel label{ display:flex; align-items:center; gap:9px; min-height:40px; font-size:14px; line-height:1.3; color:var(--ink); cursor:pointer; }
+  .panel input{ flex:none; width:17px; height:17px; margin:0; padding:0; accent-color:var(--lamp); cursor:pointer; }
+  .panel p{ font-size:13px; }
+  .panel button{ grid-column:1 / -1; justify-self:end; margin-top:12px; min-height:40px; padding:8px 20px; font:500 13.5px 'Sora',sans-serif; color:var(--ink); background:none; border:1px solid var(--input); border-radius:4px; cursor:pointer; }
+  .panel button:hover{ border-color:var(--muted); }
   .options + dl{ margin-top:0; }
   .compare{ grid-column:1 / -1; }
   .compare h3{ font:italic 700 clamp(24px,2.6vw,32px)/1 'Saira Condensed',sans-serif; text-transform:uppercase; color:#fff; margin:0 0 18px; }
@@ -357,16 +369,42 @@
       // The first option's choices line up with the columns after the factory one.
       if (compare) compare.dataset.pick = p.options[0].choices.indexOf(p.options[0].pick) + 2;
     };
-    (p.options || []).forEach((o, n) => {
+    const choose = (o, c) => { o.pick = c; follow(); words(); redraw(c.kit); showBuild(); };
+    const line = () => {
       const note = el('p');
-      notes.push(note);
       note.setAttribute('aria-live', 'polite');
-      info.append(el('fieldset', { className: 'options' }, el('legend', { textContent: o.name }),
-        el('div', { className: 'choices' }, ...o.choices.map(c => {
-          const radio = el('input', { type: 'radio', name: p.id + '-' + n, checked: c === o.pick, autocomplete: 'off' });
-          radio.onchange = () => { o.pick = c; follow(); words(); redraw(c.kit); showBuild(); };
+      notes.push(note);
+      return note;
+    };
+    const dropdown = o => {
+      const select = el('select', { autocomplete: 'off' }, ...o.choices.map(c => new Option(c.label, '', c === o.pick, c === o.pick)));
+      select.onchange = () => choose(o, o.choices[select.selectedIndex]);
+      return el('div', { className: 'options' }, el('label', {}, o.name, select), line());
+    };
+    // Options with the same group share one drop-down, with a column for each.
+    const shared = group => {
+      const name = group[0].group + ' (select ' + group.length + ')';
+      const top = el('summary'), box = el('details', { className: 'ports' }, top);
+      const label = () => {
+        top.replaceChildren(...group.map(o => el('span', {}, el('i', { textContent: o.short + ':' }), o.pick.label)));
+        top.ariaLabel = name + '. ' + group.map(o => o.short + ': ' + o.pick.label).join(', ');
+      };
+      const done = el('button', { type: 'button', textContent: 'Done' });
+      const close = () => { box.open = false; top.focus(); };
+      done.onclick = close;
+      box.onkeydown = e => { if (e.key === 'Escape' && box.open) close(); };
+      box.append(el('div', { className: 'panel' }, ...group.map(o => el('fieldset', {}, el('legend', { textContent: o.short }),
+        ...o.choices.map(c => {
+          const radio = el('input', { type: 'radio', name: p.id + '-' + p.options.indexOf(o), checked: c === o.pick, autocomplete: 'off' });
+          radio.onchange = () => { choose(o, c); label(); };
           return el('label', {}, radio, c.label);
-        })), note));
+        }), line())), done));
+      label();
+      return el('div', { className: 'options' }, el('span', { className: 'name', textContent: name }), box);
+    };
+    (p.options || []).forEach((o, n, all) => {
+      if (!o.group) info.append(dropdown(o));
+      else if (all[n - 1]?.group !== o.group) info.append(shared(all.filter(q => q.group === o.group)));
     });
     follow();
     info.append(specs);
@@ -431,6 +469,11 @@
   }
   addEventListener('hashchange', () => route());
   route(true);
+
+  // A shared drop-down closes when anything outside it is clicked or focused.
+  for (const type of ['pointerdown', 'focusin']) addEventListener(type, e => {
+    document.querySelectorAll('.ports[open]').forEach(box => { if (!box.contains(e.target)) box.open = false; });
+  });
 
   const menu = $('.menu-btn');
   menu.onclick = () => { menu.ariaExpanded = String($('#links').classList.toggle('open')); };

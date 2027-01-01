@@ -29,6 +29,8 @@
 //   // A choice can also carry a kit: { folder, fits, summary, specs, images }, which replaces the product's own
 //   // when it is picked. See the coil conversion kit. Its folder also works as a link: products.html#folder
 //   // A kit or a note can also be a function of the choice ids, when it depends on more than one choice. See the air conditioning kit.
+//   // Options side by side in the list with the same group, such as group: 'Block mount ports', share one drop-down.
+//   // Each also needs a short name for its column: short: 'Pressure'. See the oil filter kit.
 //   // compare: { title, columns, rows, note } adds a comparison table. See the air conditioning kit.
 //   options: [
 //     { name: 'Triggers', choices: [
@@ -120,18 +122,15 @@ const oilKit = cooler => ({
       ? 'This version plumbs your oil cooler through the filter head and puts oil pressure first at high revs. A spring valve in the head opens when the cooler is holding back too much flow, so some oil goes straight to the engine. When the revs drop, the valve shuts and the oil goes back through the cooler. All the oil is filtered, whether the valve is open or shut.'
       : 'All the oil is filtered. You choose the thread for each of the four sensor ports, and the factory threads are marked so you can keep the original oil pressure and temperature senders.'),
   specs: [
-    ['Block mount', 'CNC machined aluminium, black with bright edges and a raised BNR logo'],
-    ['Filter head', 'CNC machined aluminium, black with bright edges and a raised BNR logo'],
+    ['Mount and head', 'CNC machined aluminium, black with bright edges and a raised BNR logo'],
     ['Hose fittings', (cooler ? 'Six' : 'Four') + ' {hose} male fittings, included'],
     ...(cooler ? [['Cooler bypass valve', 'Built into the filter head. Designed to start opening when the cooler costs about 0.5 bar. Shims adjust it. It is not a thermostat']] : []),
-    ['Oil pressure port', '{press}, on the block mount'],
-    ['Oil temperature port', '{temp}, on the block mount'],
-    ['Filter head port 1', '{port1}' + (cooler ? ', before the cooler' : '')],
-    ['Filter head port 2', '{port2}' + (cooler ? ', after the cooler' : '')],
+    ['Block mount ports', 'Oil pressure {press}. Oil temperature {temp}'],
+    ['Filter head ports', cooler ? 'Port 1 {port1}, before the cooler, for sensors that reach no more than 15 mm into the port. Port 2 {port2}, after the cooler' : 'Port 1 {port1}. Port 2 {port2}'],
     ['Blanking plugs', 'One for every sensor port, so any you do not use stay sealed'],
     ['Mounting', 'On a flat gasket, with three bolts and a nut on the factory stud. A fourth bolt is included in case your stud has been removed'],
     ['Filter thread', '3/4-16 UNF'],
-    ['Not included', cooler ? 'Oil filter, sensors, hoses and oil cooler' : 'Oil filter, sensors and hoses'],
+    ['Not included', 'Oil filter, sensors, hoses and oil cooler'],
   ],
   images: [
     ['01-kit-{hose}.jpg?v=4', 'Block mount and filter head, with {hose} fittings and a blanking plug in every sensor port. Shown with the standard sensor threads'],
@@ -191,18 +190,18 @@ window.BNR_PRODUCTS = [
   fits: 'R32, R33 and R34 GT-R, RB26DETT',
   status: 'concept',
   options: [
-    { name: 'Oil cooler', key: 'cooler', choices: [
-      { id: 'none', label: 'No cooler', note: 'Two hose ports on the filter head. Oil goes through the filter and straight back to the engine.', kit: oilKit(false) },
-      { id: 'cooler', label: 'With cooler ports', note: 'Four hose ports on the filter head, with a pressure valve built in. The oil cooler itself is not included.', kit: oilKit(true) },
+    { name: 'Filter head style', key: 'cooler', choices: [
+      { id: 'none', label: '2 hose ports', note: 'You can still run an oil cooler. It goes in the hose from the block mount to the filter head, so the oil is cooled before it is filtered.', kit: oilKit(false) },
+      { id: 'cooler', label: '4 hose ports, cooler bypass valve', note: 'The cooler connects to the filter head and cools the oil after it is filtered. The valve lets oil skip the cooler when it holds back too much flow.', kit: oilKit(true) },
     ] },
     { name: 'Hose size', key: 'hose', choices: [
       { id: 'an10', label: '-10 AN', note: cooler => (cooler === 'cooler' ? 'Six' : 'Four') + ' -10 AN male fittings are included.' },
       { id: 'an12', label: '-12 AN', note: cooler => (cooler === 'cooler' ? 'Six' : 'Four') + ' -12 AN male fittings are included, for larger hose.' },
     ] },
-    { name: 'Block mount oil pressure port', key: 'press', choices: oilThreads('bspt', 'pressure') },
-    { name: 'Block mount oil temperature port', key: 'temp', choices: oilThreads('m12-125', 'temperature') },
-    { name: 'Filter head sensor port 1', key: 'port1', choices: oilThreads('npt', '', cooler => cooler === 'cooler' ? 'Reads the filtered oil before the cooler. Suits short sensors, no more than 15 mm into the port.' : 'Reads the filtered oil.') },
-    { name: 'Filter head sensor port 2', key: 'port2', choices: oilThreads('npt', '', cooler => cooler === 'cooler' ? 'Reads the oil after the cooler, on its way to the engine.' : 'Reads the filtered oil on its way to the engine.') },
+    { name: 'Block mount oil pressure port', group: 'Block mount ports', short: 'Pressure', key: 'press', choices: oilThreads('bspt', 'pressure') },
+    { name: 'Block mount oil temperature port', group: 'Block mount ports', short: 'Temperature', key: 'temp', choices: oilThreads('m12-125', 'temperature') },
+    { name: 'Filter head sensor port 1', group: 'Filter head ports', short: 'Port 1', key: 'port1', choices: oilThreads('npt', '', cooler => cooler === 'cooler' ? 'Reads the filtered oil before the cooler. Suits short sensors, no more than 15 mm into the port.' : 'Reads the filtered oil.') },
+    { name: 'Filter head sensor port 2', group: 'Filter head ports', short: 'Port 2', key: 'port2', choices: oilThreads('npt', '', cooler => cooler === 'cooler' ? 'Reads the oil after the cooler, on its way to the engine.' : 'Reads the filtered oil on its way to the engine.') },
   ],
 },
 {
