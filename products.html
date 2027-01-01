@@ -98,6 +98,12 @@
   .panel button{ grid-column:1 / -1; justify-self:end; margin-top:12px; min-height:40px; padding:8px 20px; font:500 13.5px 'Sora',sans-serif; color:var(--ink); background:none; border:1px solid var(--input); border-radius:4px; cursor:pointer; }
   .panel button:hover{ border-color:var(--muted); }
   .compare{ grid-column:1 / -1; }
+  .compare summary{ display:inline-block; list-style:none; font:500 13.5px/1.5 'Sora',sans-serif; color:var(--ink); border:1px solid var(--input); border-radius:4px; padding:11px 20px; cursor:pointer; }
+  .compare summary::-webkit-details-marker{ display:none; }
+  .compare summary::after{ content:''; display:inline-block; width:7px; height:7px; margin:0 2px 3px 12px; border:solid var(--muted); border-width:0 1.6px 1.6px 0; transform:rotate(45deg); }
+  .compare[open] summary::after{ margin-bottom:-1px; transform:rotate(225deg); }
+  .compare summary:hover{ border-color:var(--muted); }
+  .compare[open] summary{ margin-bottom:24px; }
   .compare h3{ font:italic 700 clamp(24px,2.6vw,32px)/1 'Saira Condensed',sans-serif; text-transform:uppercase; color:#fff; margin:0 0 18px; }
   .compare table{ width:100%; border-collapse:collapse; table-layout:fixed; font-size:14px; line-height:1.5; border-top:1px solid var(--card); }
   .compare th, .compare td{ text-align:left; vertical-align:top; font-weight:400; padding:11px 16px; border-bottom:1px solid var(--card); }
@@ -116,6 +122,7 @@
   .enquire{ border-top:1px solid var(--line); background:radial-gradient(ellipse 900px 500px at 50% 0,oklch(0.87 0.185 100 / .08),transparent 70%); scroll-margin-top:80px; }
   .enquire .wrap{ padding-block:clamp(28px,3.4vw,44px); }
   .enquire h2{ font-size:clamp(30px,3.4vw,42px); }
+  .enquire h2:focus{ outline:none; }
   .enquire h2 + p{ margin-top:10px; max-width:none; }
   .card{ margin-top:20px; background:var(--panel); border:1px solid var(--card); border-radius:6px; padding:clamp(18px,2.2vw,28px); box-shadow:0 0 50px oklch(0.87 0.185 100 / .06); }
   form{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:14px 18px; }
@@ -160,10 +167,6 @@
     .tile .name{ font-size:14px; margin-top:12px; }
     .tile .price{ font-size:13px; }
   }
-  /* On a tall enough desktop the pictures stay beside the options as they scroll. */
-  @media (min-width:821px) and (min-height:725px){
-    .intro + div{ position:sticky; top:calc(88px + 2*10px + 12px); }
-  }
   /* On a phone the picture stays in view under the menu bar while the options are chosen. */
   @media (max-width:820px) and (max-aspect-ratio:4/5){
     .product:has(.options){ display:flex; flex-direction:column; align-items:stretch; gap:0; }
@@ -174,7 +177,7 @@
     .product:has(.options) .stage{ position:sticky; top:calc(clamp(44px,9vw,88px) + 2*clamp(6px,1.4vw,10px) + 1px); z-index:2; margin-top:16px; }
     .product:has(.options) .thumbs{ margin-bottom:18px; }
     /* The table scrolls over the pinned picture, and its headings stay in view. */
-    .compare{ position:relative; z-index:3; margin-top:26px; padding-top:22px; background:var(--void); }
+    .compare{ position:relative; z-index:3; padding-top:24px; background:var(--void); }
     .compare thead{ position:sticky; top:calc(clamp(44px,9vw,88px) + 2*clamp(6px,1.4vw,10px) + 1px); background:var(--void); }
   }
   @media (max-width:720px){
@@ -238,10 +241,10 @@
     <a class="btn" href="#enquire">Tell us what you need</a>
   </section>
 
-  <section class="enquire" id="enquire">
+  <section class="enquire" id="enquire" hidden>
     <div class="wrap">
       <div>
-        <h2>Ask about a part</h2>
+        <h2 tabindex="-1">Ask about a part</h2>
         <p>Pick a design, or describe one you'd like made. We'll come back to you about fitment, lead time and cost.</p>
       </div>
       <div class="card">
@@ -307,9 +310,9 @@
   const products = window.BNR_PRODUCTS || [];
   const PRICE = 'Price on request';
 
-  function table({ title, columns, rows, note }) {
+  function table({ button, title, columns, rows, note }) {
     const row = (first, ...cells) => el('tr', {}, first, ...cells);
-    return el('section', { className: 'compare' }, el('h3', { textContent: title }),
+    return el('details', { className: 'compare' }, el('summary', { textContent: button }), el('h3', { textContent: title }),
       el('table', {},
         el('thead', {}, row(el('td'), ...columns.map(c => el('th', { scope: 'col', textContent: c })))),
         el('tbody', {}, ...rows.map(([name, ...cells]) =>
@@ -422,8 +425,7 @@
     });
     follow();
     const ask = el('a', { className: 'btn', href: '#enquire', textContent: p.options ? 'Enquire about this build' : 'Enquire about this part' });
-    // Scrolls without changing the address, so the product stays open if the page is reloaded.
-    ask.onclick = e => { e.preventDefault(); $('#part').value = p.name; showBuild(); $('#enquire').scrollIntoView(); };
+    ask.onclick = () => { $('#part').value = p.name; showBuild(); };
     info.append(ask, el('p', { className: 'status' }, el('b', { textContent: label }), ' ' + note));
     return el('article', { className: 'product', id: p.id, hidden: true }, intro, media, info, specs, ...(compare ? [compare] : []));
   }
@@ -442,6 +444,18 @@
   $('#part').append(...products.map(p => new Option(p.name)), new Option('Something else'));
   $('#part').onchange = showBuild;
   showBuild();
+
+  // The form stays hidden until an enquire button is clicked. The address is left alone, so the product stays open if the page is reloaded.
+  function enquire() {
+    $('#enquire').hidden = false;
+    $('#enquire').scrollIntoView();
+    $('#enquire h2').focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('a[href="#enquire"]')) return;
+    e.preventDefault();
+    enquire();
+  });
 
   // The grid of previews.
   function drawTiles() {
@@ -464,7 +478,8 @@
   function route(first) {
     const id = location.hash.slice(1);
     const next = products.find(p => p.id === id || p.options?.some(o => o.choices.some(c => c.kit?.folder === id))) || null;
-    // Any other link on the page, such as #enquire, leaves the view as it is.
+    // A link straight to the form, products.html#enquire, opens it. Any other link leaves the view as it is.
+    if (id === 'enquire') return enquire();
     if (!next && id && id !== 'all') return;
     if (next === open) return;
     if (!open) gridScroll = scrollY;
@@ -472,6 +487,7 @@
     open = next;
     $('#listing').hidden = !!open;
     $('#detail').hidden = !open;
+    $('#enquire').hidden = true;
     products.forEach(p => { document.getElementById(p.id).hidden = p !== open; });
     document.title = open ? open.name + ' | BNR Motorsports' : title;
     if (open) { $('#part').value = open.name; showBuild(); }

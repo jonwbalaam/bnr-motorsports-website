@@ -31,7 +31,7 @@
 //   // A kit or a note can also be a function of the choice ids, when it depends on more than one choice. See the air conditioning kit.
 //   // Options side by side in the list with the same group, such as group: 'Block mount ports', share one drop-down.
 //   // Each also needs a short name for its column: short: 'Pressure'. See the oil filter kit.
-//   // compare: { title, columns, rows, note } adds a comparison table. See the air conditioning kit.
+//   // compare: { button, title, columns, rows, note } adds a comparison table, folded away behind the button. See the air conditioning kit.
 //   options: [
 //     { name: 'Triggers', choices: [
 //       { id: 'dual', label: 'Dual trigger', note: 'One sentence on who it suits.' },
@@ -166,6 +166,7 @@ window.BNR_PRODUCTS = [
     ] },
   ],
   compare: {
+    button: 'Compare compressors',
     title: 'Compressors compared with factory',
     // The first name is the factory part. The others match the choices of the first option, in order.
     columns: ['Factory R32 GT-R', 'Sanden 4910', 'Sanden TRSA05'],
