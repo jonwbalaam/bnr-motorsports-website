@@ -173,7 +173,7 @@ window.BNR_PRODUCTS = [
     ['Oil temperature port', '{temp}, on the block mount'],
     ['Before and after cooler ports', '{aux}, two on the filter head'],
     ['Blanking plugs', 'One for every sensor port, so any you do not use stay sealed'],
-    ['Mounting', 'Four bolts into the factory holes, with O-ring seals'],
+    ['Mounting', 'Four bolts into the factory holes, on a flat gasket'],
     ['Filter thread', '3/4-16 UNF'],
     ['Not included', 'Oil filter, sensors, hoses and oil cooler'],
   ],
