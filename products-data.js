@@ -346,7 +346,7 @@ window.BNR_PRODUCTS = [
   name: 'RB26 cam trigger kit',
   fits: 'R32, R33 and R34 GT-R, RB26DETT, with an aftermarket ECU',
   status: 'concept',
-  summary: 'Replaces the factory cam angle sensor with Hall effect sensors reading a steel trigger wheel on the exhaust cam. It bolts to the original sensor mount and sits in the opening of the factory timing cover, with the plugs facing down and the loom kept low. The mounting holes are matched to a 3D scan of a real RB26.',
+  summary: 'Replaces the factory cam angle sensor with Hall effect sensors reading a steel trigger wheel on the exhaust cam. It bolts to the original sensor mount and sits flat against the factory timing cover, with the plugs facing down and the loom kept low. The mounting holes are matched to a 3D scan of a real RB26.',
   options: [
     { name: 'Triggers', choices: [
       { id: 'dual', label: 'Dual trigger', note: 'Two sensors give the ECU both the crank and home signals from the exhaust cam, so no separate crank trigger is needed.' },
@@ -362,14 +362,14 @@ window.BNR_PRODUCTS = [
     ['Housing', '6061-T6 aluminium, CNC machined'],
     ['Finish', 'Black anodised with bright cut edges and a laser etched logo'],
     ['Trigger wheel', 'Dual: 12 teeth plus one home tooth. Single: 12-1, with one tooth missing'],
-    ['Shim', 'Works with the factory shim'],
+    ['Fitting', 'No shim needed. The factory rubber gasket and its spacers come off'],
     ['Mounting', 'Three stainless M6 socket cap screws in the original positions'],
   ],
   images: [
-    ['06-close-{build}.jpg?v=m6', 'Close-up of the BNR sensor housing in position on a 3D-scanned RB26. {build}'],
-    ['02-fitted-{build}.jpg?v=m6', 'Kit shown in position on the timing cover of a 3D-scanned RB26. {build}'],
-    ['01-kit-{build}.jpg?v=m6', 'Black BNR sensor housing with its wiring loom. {build}'],
-    ['03-exploded-{build}.jpg?v=m6', 'All the parts separated, showing the trigger wheel, housing, sensors and loom. {build}'],
+    ['06-close-{build}.jpg?v=final', 'Close-up of the BNR sensor housing in position on a 3D-scanned RB26. {build}'],
+    ['02-fitted-{build}.jpg?v=final', 'Kit shown in position on the timing cover of a 3D-scanned RB26. {build}'],
+    ['01-kit-{build}.jpg?v=final', 'Black BNR sensor housing with its wiring loom. {build}'],
+    ['03-exploded-{build}.jpg?v=final', 'All the parts separated, showing the trigger wheel, housing, sensors and loom. {build}'],
   ],
 },
 {
