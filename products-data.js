@@ -164,7 +164,7 @@ const psKit = (pump, kit) => {
       ['Bracket', 'One piece, CNC machined from 7050-T7451 aluminium, about 1.6 kg'],
       ['Mounting', 'Three M10 bolts into the side of the engine, one in the head and two in the block, on hardened washers. Nothing bolts to the timing covers'],
       ['Tensioner', 'Works like the factory one. An adjuster bolt swings the pump to tighten the belt, then one bolt locks it. There is no idler pulley'],
-      ['Belt', 'Included. About 915 mm long, on the front row of the crank pulley. The length is calculated for a factory-size pulley, and the number of ribs has to match yours, so tell us which balancer you have'],
+      ['Belt', 'Included. Four-rib (4PK) like the factory RB26 belt, and about 915 mm long. It runs on the front row of the crank pulley. The length is calculated for a factory-size pulley, so tell us which balancer you have'],
       ['Pulley', '140 mm, six ribs, turning the pump at 0.84 times engine speed. That is about 7,600 pump rpm at 9,000 engine rpm'],
       ['Small parts', 'Made for your pump: ' + c.small],
       ['Hose fittings', full ? '-10 AN inlet and -6 AN pressure outlet' : 'Not included. The pump needs a -10 AN inlet and a -6 AN pressure outlet'],
