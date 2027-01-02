@@ -133,7 +133,9 @@ const oilKit = cooler => ({
   images: [
     ['01-kit-{hose}.jpg?v=4', 'Block mount and filter head, with {hose} fittings and a blanking plug in every sensor port. Shown with the standard sensor threads'],
     // The third item is an animation that plays in place of the picture.
-    ...(cooler ? [['07-bypass-valve.jpg?v=1', 'Animation of the filter head cut open. In normal driving the bypass valve is shut, and all the filtered oil goes through the cooler. At high revs the valve opens and some of the filtered oil goes straight to the engine. Shown with -10 AN fittings', '07-bypass-valve.mp4?v=1']] : []),
+    cooler
+      ? ['07-bypass-valve.jpg?v=2', 'Animation of the filter head cut open, with oil flowing through it. In normal driving the bypass valve is shut, and all the filtered oil goes through the cooler. At high revs the valve opens and some of the filtered oil goes straight to the engine. Shown with -10 AN fittings', '07-bypass-valve.mp4?v=2']
+      : ['07-oil-flow.jpg?v=1', 'Animation of the filter head cut open, with oil flowing through it. Oil comes in from the engine or cooler, goes up through the filter, back down the centre and out to the engine. Shown with -10 AN fittings', '07-oil-flow.mp4?v=1'],
     ['03-head-{hose}-{port1:plug}-{port2:plug}.jpg?v=4', 'Filter head with {hose} fittings. Sensor port 1 is {port1} and port 2 is {port2}, both plugged'],
     ...(cooler ? [['06-cooler-side-{hose}.jpg?v=4', 'The other side of the filter head, with the two {hose} cooler fittings']] : []),
     ['../rb-oil-filter-relocation-kit/02-block-{hose}-{press}-{temp}.jpg?v=4', 'Block mount with {hose} fittings. Oil pressure port {press} and oil temperature port {temp}, both plugged'],
