@@ -62,8 +62,16 @@
   .intro h1{ font-weight:700; font-size:clamp(34px,3.6vw,48px); line-height:.95; }
   .intro h1:focus{ outline:none; }
   .price{ font-size:16px; margin-top:12px; color:var(--ink); }
-  .stage{ aspect-ratio:4/3; background:var(--panel); border:1px solid var(--card); border-radius:6px; overflow:hidden; box-shadow:0 0 60px oklch(0.87 0.185 100 / .07); }
-  .stage img{ width:100%; height:100%; object-fit:contain; }
+  .stage{ position:relative; aspect-ratio:4/3; background:var(--panel); border:1px solid var(--card); border-radius:6px; overflow:hidden; box-shadow:0 0 60px oklch(0.87 0.185 100 / .07); }
+  .stage img, .stage video{ display:block; width:100%; height:100%; object-fit:contain; }
+  .stage [hidden]{ display:none; }
+  .stage > button{ position:absolute; right:10px; bottom:10px; width:44px; height:44px; padding:0; display:grid; place-items:center; color:var(--ink); background:rgb(10 12 16 / .72); border:1px solid var(--input); border-radius:4px; cursor:pointer; }
+  .stage > button:hover{ border-color:var(--lamp); }
+  .stage > button::before{ content:''; width:14px; height:16px; background:linear-gradient(90deg, currentColor 36%, transparent 36% 64%, currentColor 64%); }
+  .stage > button.paused::before{ background:currentColor; clip-path:polygon(0 0, 100% 50%, 0 100%); }
+  .thumbs .film{ position:relative; }
+  .thumbs .film::after{ content:''; position:absolute; inset:0; margin:auto; width:26px; height:26px; border-radius:50%; background:rgb(10 12 16 / .78); }
+  .thumbs .film::before{ content:''; position:absolute; z-index:1; inset:0 0 0 2px; margin:auto; width:10px; height:12px; background:var(--lamp); clip-path:polygon(0 0, 100% 50%, 0 100%); }
   .thumbs{ display:flex; gap:10px; margin-top:12px; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--input) transparent; }
   .thumbs button{ flex:0 1 84px; min-width:60px; aspect-ratio:4/3; padding:0; background:var(--panel); border:1px solid var(--card); border-radius:4px; overflow:hidden; cursor:pointer; }
   .thumbs button:focus-visible{ outline-offset:-2px; }
@@ -337,18 +345,38 @@
     const value = v => typeof v === 'function' ? v(...p.options.map(o => o.pick.id)) : v;
     // A choice with a kit swaps in its own fits, summary, specs and pictures.
     const kit = () => Object.assign({}, p, ...(p.options || []).map(o => value(o.pick.kit)));
-    const picks = () => (kit().images || []).map(([file, alt]) => ({ src: 'assets/products/' + (kit().folder || p.id) + '/' + fill(file, 'id', '-'), alt: fill(alt, 'label', ', ') }));
+    const picks = () => (kit().images || []).map(([file, alt, film]) => ({ film: film && 'assets/products/' + (kit().folder || p.id) + '/' + film, src: 'assets/products/' + (kit().folder || p.id) + '/' + fill(file, 'id', '-'), alt: fill(alt, 'label', ', ') }));
     let pics = picks(), current = 0;
     const media = el('div');
     const main = el('img', { width: 1600, height: 1200, loading: 'lazy' });
     const thumbs = el('div', { className: 'thumbs' });
+    // A picture with a film plays it in the same frame. It stops when it is off screen, and waits for a tap if the visitor prefers less motion.
+    const film = el('video', { muted: true, loop: true, playsInline: true, preload: 'none', hidden: true, width: 1280, height: 960 });
+    const play = el('button', { type: 'button', hidden: true });
+    let wanted = false, seen = false;
+    const run = () => { if (wanted && seen && !film.hidden) film.play().catch(() => {}); else film.pause(); };
+    const mark = () => { play.className = film.paused ? 'paused' : ''; play.ariaLabel = film.paused ? 'Play the animation' : 'Pause the animation'; };
+    film.onplay = film.onpause = mark;
+    film.onerror = () => { film.hidden = play.hidden = true; main.hidden = false; };
+    play.onclick = () => { wanted = film.paused; run(); };
+    new IntersectionObserver(list => { seen = list.at(-1).isIntersecting; run(); }).observe(film);
+    const screen = pic => {
+      const on = !!pic.film;
+      if (on && film.hidden) {
+        if (film.getAttribute('src') !== pic.film) { film.src = pic.film; film.poster = pic.src; } else if (film.readyState) film.currentTime = 0;
+        wanted = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+      film.ariaLabel = pic.alt; film.hidden = play.hidden = !on; main.hidden = on;
+      run(); mark();
+    };
     const show = i => {
-      current = i; main.src = pics[i].src; main.alt = pics[i].alt;
+      current = i; main.src = pics[i].src; main.alt = pics[i].alt; screen(pics[i]);
       [...thumbs.children].forEach((b, n) => { b.ariaPressed = String(n === i); });
     };
     const drawThumbs = () => {
       thumbs.replaceChildren(...pics.map((pic, i) => {
         const b = el('button', { type: 'button', ariaLabel: 'Show: ' + pic.alt }, el('img', { alt: '', loading: 'lazy', src: pic.src }));
+        b.className = pic.film ? 'film' : '';
         b.onclick = () => show(i);
         return b;
       }));
@@ -366,7 +394,7 @@
       [...thumbs.children].forEach((b, i) => { b.firstChild.src = pics[i].src; b.ariaLabel = 'Show: ' + pics[i].alt; });
     };
     if (pics.length) {
-      media.prepend(el('div', { className: 'stage' }, main), thumbs);
+      media.prepend(el('div', { className: 'stage' }, main, film, play), thumbs);
       drawThumbs();
     }
     p.tile = { ...pics[0], fits: kit().fits || '' };
