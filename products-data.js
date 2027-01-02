@@ -144,7 +144,79 @@ const oilKit = cooler => ({
   ],
 });
 
+// The power steering kit. Both pumps use the same bracket. The sleeves, spacer and adjuster block change with the pump.
+const PS = {
+  type2: {
+    model: 'GM Type II (Corvette style)', about: 'aluminium pump for a remote reservoir',
+    small: 'two steel sleeves, a front spacer, the adjuster block and its swivel',
+  },
+  elite: {
+    model: 'KRC Elite (10096000)', about: 'aluminium pump for a remote reservoir, 9.6 cc per turn',
+    small: 'two steel sleeves, the adjuster block and its swivel',
+  },
+};
+const psKit = (pump, kit) => {
+  const c = PS[pump], full = kit === 'full';
+  return {
+    specs: [
+      ['In the kit', (full ? 'Pump, bracket' : 'Bracket') + ', 140 mm pulley, belt, tensioner and mounting bolts' + (full ? ', with the two hose fittings on the pump' : '')],
+      ['Pump', full ? 'New ' + c.model + ', ' + c.about : 'Not included. This version is made for the ' + c.model],
+      ['Bracket', 'One piece, CNC machined from 7050-T7451 aluminium, about 1.6 kg'],
+      ['Mounting', 'Three M10 bolts into the side of the engine, one in the head and two in the block, on hardened washers. Nothing bolts to the timing covers'],
+      ['Tensioner', 'Works like the factory one. An adjuster bolt swings the pump to tighten the belt, then one bolt locks it. There is no idler pulley'],
+      ['Belt', 'Included. About 915 mm long, on the front row of the crank pulley. The length is calculated for a factory-size pulley, and the number of ribs has to match yours, so tell us which balancer you have'],
+      ['Pulley', '140 mm, six ribs, turning the pump at 0.84 times engine speed. That is about 7,600 pump rpm at 9,000 engine rpm'],
+      ['Small parts', 'Made for your pump: ' + c.small],
+      ['Hose fittings', full ? '-10 AN inlet and -6 AN pressure outlet' : 'Not included. The pump needs a -10 AN inlet and a -6 AN pressure outlet'],
+      ['Not included', (full ? '' : 'Pump, ') + (full ? 'Reservoir' : 'reservoir') + ', hoses, fluid and heat shielding'],
+      ['R32 rear steering', 'The HICAS rear steering must be removed or locked out, because these pumps only feed the front steering'],
+      ['Still to test', 'Strength on the final shape, engine vibration, belt fit, clearance to the turbos and manifolds on a real car, and the pump speed limit. It is not ready to order until these are done'],
+    ],
+    images: [
+      ['01-kit-' + pump + '-' + (full ? 'full' : 'bracket') + '.jpg', full ? 'Everything in the ' + c.model + ' kit laid out, including the pump' : 'Everything in the bracket kit laid out, without a pump. Small parts shown are for the ' + c.model],
+      ['02-fitted-' + pump + '.jpg', '3D model of the kit in position on the exhaust side of a 3D-scanned RB26, with the ' + c.model + ' pump' + (full ? '' : '. The pump is not included with the bracket kit')],
+      ['03-tensioner-' + pump + '.jpg', 'The tensioner from the front, with the pulley and belt left off. The long bolt at the bottom swings the pump to tighten the belt'],
+      ['04-bracket.jpg', 'The one-piece bracket from the pump side'],
+      ['05-bracket-back.jpg', 'The back of the bracket, with the three machined mounts that sit against the engine'],
+      ...(full ? [['06-pump-' + pump + '.jpg', '3D model of the ' + c.model + ' pump on its own']] : []),
+      ['07-fitted-with-ac.jpg', '3D model of the kit above our full-size air conditioning kit, sold separately, on a 3D-scanned RB26. Shown with the KRC Elite pump'],
+    ],
+  };
+};
+
 window.BNR_PRODUCTS = [
+{
+  id: 'rb26-power-steering-pump-kit',
+  name: 'RB26 power steering pump kit',
+  fits: 'R32, R33 and R34 GT-R, RB26DETT',
+  status: 'concept',
+  summary: 'Replaces the factory power steering pump with a new belt-driven aluminium pump on a one-piece machined bracket. The pump swings on the bracket to tighten the belt, the same way the factory one does, so there is no idler pulley. Choose from two pumps. The bracket is the same for both. Designed around a 3D scan of a real RB26. This is a concept and is not ready to order, because vibration and final strength testing are still to be done.',
+  options: [
+    { name: 'Pump', choices: [
+      { id: 'type2', label: 'GM Type II', note: 'The Corvette-style pump, made by several brands. The lower-cost choice, and easier to replace.', kit: (pump, kit) => psKit(pump, kit) },
+      { id: 'elite', label: 'KRC Elite', note: 'The upgrade. You can change how much fluid it moves by swapping the outlet fitting, to tune how heavy the steering feels.', kit: (pump, kit) => psKit(pump, kit) },
+    ] },
+    { name: 'What you get', choices: [
+      { id: 'bracket', label: 'Bracket kit only', note: pump => 'No pump. You supply a ' + PS[pump].model + ' pump. Some small parts differ between the two, so choose the pump you will use.', kit: (pump, kit) => psKit(pump, kit) },
+      { id: 'full', label: 'With pump', note: pump => 'Includes a new ' + PS[pump].model + ' pump.', kit: (pump, kit) => psKit(pump, kit) },
+    ] },
+  ],
+  compare: {
+    title: 'Pumps compared with factory',
+    // The first name is the factory part. The others match the choices of the first option, in order.
+    columns: ['Factory R32 GT-R', 'GM Type II', 'KRC Elite'],
+    rows: [
+      ['Flow', 'No figure found', 'About 11 L/min', 'About 9 L/min as supplied'],
+      ['Flow can be changed', 'No figure found', 'Depends on the brand', 'Yes, nine outlet fittings'],
+      ['Maximum pressure', 'No figure found', 'About 83 bar', 'About 107 bar'],
+      ['Pump size per turn', 'No figure found', 'No figure found', '9.6 cc'],
+      ['HICAS rear steering', 'Supplied by the same pump', 'Not supplied', 'Not supplied'],
+      ['Hose connections', 'Factory hoses', '-10 AN in, -6 AN out', '-10 AN in, -6 AN out'],
+      ['Maximum pump speed', 'No figure found', 'Not published', 'Not published'],
+    ],
+    note: 'Flow and pressure come from the pump makers and their dealers, and vary between Type II brands. They have not been measured in a car. We still need written pump speed limits from the makers before the kit goes on sale.',
+  },
+},
 {
   id: 'rb26-ac-compressor-kit',
   name: 'RB air conditioning compressor kit',
