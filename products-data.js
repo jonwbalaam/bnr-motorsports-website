@@ -173,12 +173,12 @@ const psKit = (pump, kit) => {
       ['Still to test', 'Strength on the final shape, engine vibration, belt fit, clearance to the turbos and manifolds on a real car, and the pump speed limit. It is not ready to order until these are done'],
     ],
     images: [
-      ['01-kit-' + pump + '-' + (full ? 'full' : 'bracket') + '.jpg', full ? 'Everything in the ' + c.model + ' kit laid out, including the pump' : 'Everything in the bracket kit laid out, without a pump. Small parts shown are for the ' + c.model],
-      ['02-fitted-' + pump + '.jpg', '3D model of the kit in position on the exhaust side of a 3D-scanned RB26, with the ' + c.model + ' pump' + (full ? '' : '. The pump is not included with the bracket kit')],
-      ['03-tensioner-' + pump + '.jpg', 'The tensioner from the front, with the pulley and belt left off. The long bolt at the bottom swings the pump to tighten the belt'],
+      ['01-kit-' + pump + '-' + (full ? 'full' : 'bracket') + '.jpg?v=2', full ? 'Everything in the ' + c.model + ' kit laid out, including the pump' : 'Everything in the bracket kit laid out, without a pump. Small parts shown are for the ' + c.model],
+      ['02-fitted-' + pump + '.jpg?v=2', '3D model of the kit in position on the exhaust side of a 3D-scanned RB26, with the ' + c.model + ' pump' + (full ? '' : '. The pump is not included with the bracket kit')],
+      ['03-tensioner-' + pump + '.jpg?v=2', 'The tensioner from the front, with the pulley and belt left off. The long bolt at the bottom swings the pump to tighten the belt'],
       ['04-bracket.jpg', 'The one-piece bracket from the pump side'],
       ['05-bracket-back.jpg', 'The back of the bracket, with the three machined mounts that sit against the engine'],
-      ...(full ? [['06-pump-' + pump + '.jpg', '3D model of the ' + c.model + ' pump on its own']] : []),
+      ...(full ? [['06-pump-' + pump + '.jpg?v=2', '3D model of the ' + c.model + ' pump on its own']] : []),
       ['07-fitted-with-ac.jpg', '3D model of the kit above our full-size air conditioning kit, sold separately, on a 3D-scanned RB26. Shown with the KRC Elite pump'],
     ],
   };
